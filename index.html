@@ -699,8 +699,7 @@
     };
 
     function snippet(text) {
-      const first = (text || "").split("
-")[0];
+      const first = (text || "").split(String.fromCharCode(10))[0];
       return first.length > 180 ? first.slice(0, 177) + "..." : first;
     }
 
@@ -812,8 +811,7 @@
       if (!post) return;
       const modal = document.getElementById("post-modal");
       const body = document.getElementById("modal-body");
-      const paras = (post.body || "").split("
-").filter(Boolean);
+      const paras = (post.body || "").split(String.fromCharCode(10)).filter(Boolean);
 
       body.innerHTML = `
         <div class="flex items-center gap-2 mb-3">
@@ -1087,34 +1085,35 @@
       renderPosts();
     }
 
-    onAuthStateChanged(auth, async (user) => {
+    onAuthStateChanged(auth, (user) => {
       currentUser = user;
       document.getElementById("banned-banner").classList.add("hidden");
       if (unsubSelfBan) { unsubSelfBan(); unsubSelfBan = null; }
 
-      if (user) {
-        applyAuthUi();
-        recordUserProfile(user);
+      applyAuthUi();
 
+      if (user) {
+        recordUserProfile(user);
         if (!checkIsAdmin(user)) {
           try {
-            unsubSelfBan = onSnapshot(doc(db, "bannedUsers", user.uid), async (banSnap) => {
+            unsubSelfBan = onSnapshot(doc(db, "bannedUsers", user.uid), (banSnap) => {
               if (banSnap.exists()) {
                 document.getElementById("banned-uid-display").textContent = user.uid;
                 document.getElementById("banned-banner").classList.remove("hidden");
-                await signOut(auth);
+                signOut(auth);
               }
-            });
+            }, () => {});
           } catch (_) {}
         }
-      } else {
-        applyAuthUi();
       }
     });
 
     const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
     onSnapshot(postsQuery, (snap) => {
       allPosts = snap.empty ? [...STARTER_POSTS] : snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderPosts();
+    }, () => {
+      allPosts = [...STARTER_POSTS];
       renderPosts();
     });
 
@@ -1283,7 +1282,7 @@
         }
         currentUser = cred.user;
         applyAuthUi();
-        await recordUserProfile(cred.user, displayName);
+        recordUserProfile(cred.user, displayName);
         errBox.classList.add("hidden");
         if (window.closeAlgiiAuthModal) window.closeAlgiiAuthModal();
       } catch (err) {
