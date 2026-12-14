@@ -877,9 +877,42 @@
       }
     }
 
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function linkifyEscapedText(escapedText) {
+      const urlRegex = /(https?:\/\/[^\s<]+)/g;
+      return escapedText.replace(urlRegex, (match) => {
+        // Trim trailing punctuation commonly attached at the end of a sentence
+        let cleanUrl = match;
+        let trailing = "";
+        const trailMatch = cleanUrl.match(/([.,!?;:)]+)$/);
+        if (trailMatch) {
+          trailing = trailMatch[1];
+          cleanUrl = cleanUrl.slice(0, -trailing.length);
+        }
+        return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="text-evCyan underline hover:text-sky-300 break-all">${cleanUrl}</a>${trailing}`;
+      });
+    }
+
+    function formatParagraphHtml(rawText) {
+      const safe = escapeHtml(rawText || "");
+      const withBreaks = safe.replace(/
+?
+/g, "<br>");
+      return linkifyEscapedText(withBreaks);
+    }
+
     function snippet(text) {
       const first = (text || "").split(String.fromCharCode(10))[0];
-      return first.length > 180 ? first.slice(0, 177) + "..." : first;
+      const trimmed = first.length > 180 ? first.slice(0, 177) + "..." : first;
+      return formatParagraphHtml(trimmed);
     }
 
     function mediaBlock(post) {
@@ -937,6 +970,9 @@
               <button data-open-id="${pinned.id}" type="button" class="open-post-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">
                 Read Post →
               </button>
+              <button data-share-id="${pinned.id}" type="button" class="share-post-btn px-3.5 py-2 rounded-lg bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono font-semibold transition">
+                Share
+              </button>
               ${pinned.youtubeId ? `
                 <a href="https://www.youtube.com/watch?v=${pinned.youtubeId}" target="_blank" rel="noopener noreferrer"
                    class="px-4 py-2 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-sm font-semibold transition">
@@ -967,9 +1003,14 @@
           </div>
 
           <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-            <button data-open-id="${post.id}" type="button" class="open-post-btn text-sm font-semibold text-evCyan hover:underline">
-              Read Post →
-            </button>
+            <div class="flex items-center gap-3">
+              <button data-open-id="${post.id}" type="button" class="open-post-btn text-sm font-semibold text-evCyan hover:underline">
+                Read Post →
+              </button>
+              <button data-share-id="${post.id}" type="button" class="share-post-btn text-xs font-mono text-slate-300 hover:text-evCyan transition">
+                Share
+              </button>
+            </div>
             <div class="flex items-center gap-2">
               ${isAdmin ? `
                 <button data-edit-id="${post.id}" type="button" class="edit-post-btn text-xs font-mono text-amber-400 hover:underline">Edit</button>
@@ -981,10 +1022,64 @@
       `).join("");
 
       renderVideosSection();
+      checkAndOpenSharedPostFromUrl();
+    }
+
+    function getPostShareUrl(postId) {
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?post=${encodeURIComponent(postId)}`;
+    }
+
+    async function sharePost(postId, triggerBtn = null) {
+      const post = allPosts.find(p => p.id === postId);
+      const shareUrl = getPostShareUrl(postId);
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareUrl);
+        } else {
+          const tempInput = document.createElement("input");
+          tempInput.value = shareUrl;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+        }
+        if (triggerBtn) {
+          const origText = triggerBtn.textContent;
+          triggerBtn.textContent = "Copied!";
+          setTimeout(() => { triggerBtn.textContent = origText; }, 1600);
+        } else {
+          alert("Share link copied: " + shareUrl);
+        }
+      } catch (_) {
+        prompt("Copy this post link:", shareUrl);
+      }
+    }
+
+    let openedFromUrlPostId = null;
+    function checkAndOpenSharedPostFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      let targetId = params.get("post");
+      if (!targetId && window.location.hash && window.location.hash.startsWith("#post=")) {
+        targetId = decodeURIComponent(window.location.hash.slice(6));
+      }
+      if (!targetId || openedFromUrlPostId === targetId) return;
+      const found = allPosts.find(p => p.id === targetId);
+      if (found) {
+        openedFromUrlPostId = targetId;
+        openPostModal(targetId);
+      }
     }
 
     // Delegated click listener for post actions (works reliably across re-renders)
     document.addEventListener("click", (e) => {
+      const shareBtn = e.target.closest(".share-post-btn");
+      if (shareBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        sharePost(shareBtn.dataset.shareId, shareBtn);
+        return;
+      }
       const delBtn = e.target.closest(".delete-post-btn");
       if (delBtn) {
         e.preventDefault();
@@ -1024,7 +1119,7 @@
           </div>` : ""}
         <h2 class="text-2xl font-extrabold text-white leading-tight">${post.title}</h2>
         <div class="mt-4 space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
-          ${paras.map(p => `<p>${p}</p>`).join("")}
+          ${paras.map(p => `<p>${formatParagraphHtml(p)}</p>`).join("")}
         </div>
         ${post.youtubeId ? `
           <div class="mt-6 aspect-video w-full rounded-xl overflow-hidden border border-slate-800">
@@ -1032,10 +1127,15 @@
               frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>` : ""}
         <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
-          <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-             class="text-sm font-semibold text-evCyan hover:underline">
-            Subscribe to @AlrightLetsgetintoit →
-          </a>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
+               class="text-sm font-semibold text-evCyan hover:underline">
+              Subscribe to @AlrightLetsgetintoit →
+            </a>
+            <button data-share-id="${post.id}" type="button" class="share-post-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-mono font-semibold transition">
+              Copy Share Link
+            </button>
+          </div>
           ${post.linkUrl ? `
             <a href="${post.linkUrl}" target="_blank" rel="noopener noreferrer"
                class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold">
@@ -1660,6 +1760,13 @@
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       document.getElementById("modal-body").innerHTML = "";
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("post")) {
+          url.searchParams.delete("post");
+          window.history.replaceState({}, "", url.toString());
+        }
+      } catch (_) {}
     });
 
     document.getElementById("filter-bar").addEventListener("click", (e) => {
