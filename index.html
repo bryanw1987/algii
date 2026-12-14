@@ -1,1 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alright, Let's Get Into It | EV Insights, Jeep Garage & Custom Builds</title>
+  <meta name="description" content="Real-world 2024 Jeep Wagoneer S EV road trips, Wrangler 4xe ownership updates, EV news, and custom Android/web apps from Alright, Let's Get Into It." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F17',
+            panel: '#121826',
+            panelHover: '#192236',
+            evCyan: '#38BDF8',
+            voltAmber: '#F59E0B',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0F17;
+      color: #F1F5F9;
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 45%);
+    }
+    .glass-card {
+      background: rgba(18, 24, 38, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(10px);
+    }
+    .glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-evCyan selection:text-obsidian">
 
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-evCyan to-blue-600 flex items-center justify-center font-mono font-bold text-obsidian text-sm shadow-lg shadow-evCyan/20">
+          ALGII
+        </div>
+        <div>
+          <span class="font-extrabold tracking-tight text-white group-hover:text-evCyan transition">Alright, Let's Get Into It</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-mono text-slate-400">@AlrightLetsgetintoit</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#feed" class="hover:text-evCyan transition">Latest Posts</a>
+        <a href="#videos" class="hover:text-evCyan transition">Featured Videos</a>
+        <a href="#garage" class="hover:text-evCyan transition">The Garage</a>
+        <a href="#builds" class="hover:text-evCyan transition">Apps & Builds</a>
+      </nav>
+
+      <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition shadow-md shadow-red-600/20">
+        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        <span>Subscribe</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-8">
+    <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-evCyan/10 border border-evCyan/30 text-evCyan font-mono text-xs mb-4">
+          <span class="w-2 h-2 rounded-full bg-evCyan animate-pulse"></span>
+          EV DATA • JEEP OWNERSHIP • CUSTOM APPS & TECH
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+          Real-world EV testing, Jeep ownership updates, and custom builds.
+        </h1>
+        <p class="mt-3 text-slate-300 text-base leading-relaxed">
+          Welcome to the hub for <strong class="text-white">Alright, Let's Get Into It</strong>. Follow honest highway efficiency tests in the <span class="text-evCyan font-medium">2024 Jeep Wagoneer S</span>, ownership deep dives on the <span class="text-voltAmber font-medium">Wrangler Rubicon 4xe</span>, EV industry commentary, and the apps I build along the way.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap sm:flex-nowrap gap-3 w-full lg:w-auto">
+        <a href="https://www.youtube.com/@AlrightLetsgetintoit/videos" target="_blank" rel="noopener noreferrer"
+           class="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian font-bold text-sm transition">
+          Watch All Videos
+        </a>
+        <a href="#builds"
+           class="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+          Explore My Apps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST POSTS & DISCUSSIONS (NEAR THE TOP FOR EASY UPDATES) -->
+  <main id="feed" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex-1 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white tracking-tight">Latest Posts & Insights</h2>
+        <p class="text-sm text-slate-400">Discussions, charging logs, EV news takes, and project updates</p>
+      </div>
+
+      <!-- Category Filter Buttons -->
+      <div id="filter-bar" class="flex flex-wrap gap-2">
+        <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-evCyan text-obsidian transition">All</button>
+        <button data-filter="Wagoneer S EV" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Wagoneer S EV</button>
+        <button data-filter="Wrangler 4xe" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Wrangler 4xe</button>
+        <button data-filter="EV & Auto News" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">EV & Auto News</button>
+        <button data-filter="Apps & Builds" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Apps & Builds</button>
+      </div>
+    </div>
+
+    <!-- Pinned / Featured Top Post Container -->
+    <div id="featured-post" class="mb-6"></div>
+
+    <!-- Posts Grid -->
+    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- FEATURED YOUTUBE VIDEOS -->
+    <section id="videos" class="mt-16 pt-10 border-t border-slate-800/80">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-white tracking-tight">Featured YouTube Episodes</h2>
+          <p class="text-sm text-slate-400">Watch directly or jump over to YouTube to join the comments</p>
+        </div>
+        <a href="https://www.youtube.com/@AlrightLetsgetintoit" target="_blank" rel="noopener noreferrer"
+           class="text-sm font-semibold text-evCyan hover:underline">
+          youtube.com/@AlrightLetsgetintoit →
+        </a>
+      </div>
+
+      <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- THE GARAGE -->
+    <section id="garage" class="mt-16 pt-10 border-t border-slate-800/80">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-white tracking-tight">The Garage</h2>
+        <p class="text-sm text-slate-400">The vehicles we own, test, and document on the channel</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Wagoneer S Card -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-evCyan/15 text-evCyan font-mono text-xs font-bold">ALL-ELECTRIC • 600 HP</span>
+            <span class="text-xs font-mono text-slate-400">Daily & Road Tripper</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">2024 Jeep Wagoneer S Launch Edition</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Bright White Launch Edition put to the test on real Pennsylvania highway runs, 600-mile road trips, NACS-to-CCS1 Supercharger stops, and live OBD2 battery telemetry logging.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-3 gap-2 text-center font-mono">
+            <div class="bg-obsidian/70 rounded-lg p-2">
+              <div class="text-xs text-slate-400">Battery</div>
+              <div class="text-sm font-bold text-white">100.5 kWh</div>
+            </div>
+            <div class="bg-obsidian/70 rounded-lg p-2">
+              <div class="text-xs text-slate-400">Drivetrain</div>
+              <div class="text-sm font-bold text-evCyan">Dual-Motor AWD</div>
+            </div>
+            <div class="bg-obsidian/70 rounded-lg p-2">
+              <div class="text-xs text-slate-400">Focus</div>
+              <div class="text-sm font-bold text-white">mi/kWh & Curves</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Wrangler 4xe Card -->
+        <div class="glass-card rounded-2xl p-6">
+          <div class="flex items-center justify-between mb-3">
+            <span class="px-2.5 py-1 rounded-md bg-voltAmber/15 text-voltAmber font-mono text-xs font-bold">PHEV • TRAIL RATED</span>
+            <span class="text-xs font-mono text-slate-400">Ownership Deep Dive</span>
+          </div>
+          <h3 class="text-xl font-bold text-white">2023 Jeep Wrangler Rubicon 4xe</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            From accessory installs and trail upgrades to candid long-term ownership updates, electrical troubleshooting, and honest buyer advice for 4xe shoppers.
+          </p>
+          <div class="mt-4 pt-4 border-t border-slate-800 grid grid-cols-3 gap-2 text-center font-mono">
+            <div class="bg-obsidian/70 rounded-lg p-2">
+              <div class="text-xs text-slate-400">Powertrain</div>
+              <div class="text-sm font-bold text-white">2.0L Turbo PHEV</div>
+            </div>
+            <div class="bg-obsidian/70 rounded-lg p-2">
+              <div class="text-xs text-slate-400">Drivetrain</div>
+              <div class="text-sm font-bold text-voltAmber">4x4 Rock-Trac</div>
+            </div>
+            <div class="bg-obsidian/70 rounded-lg p-2">
+              <div class="text-xs text-slate-400">Focus</div>
+              <div class="text-sm font-bold text-white">Mods & Reliability</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APPS & PROJECTS CATALOG -->
+    <section id="builds" class="mt-16 pt-10 border-t border-slate-800/80 mb-12">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-white tracking-tight">Apps, Tools & Projects</h2>
+        <p class="text-sm text-slate-400">Custom software, telemetry tools, and builds created outside the driver's seat</p>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800/80 bg-obsidian py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+      <div>
+        <span class="font-bold text-white">Alright, Let's Get Into It</span> • <span class="font-mono text-xs">algiimedia.com</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.youtube.com/@AlrightLetsgetintoit" target="_blank" rel="noopener noreferrer" class="hover:text-evCyan transition">YouTube Channel</a>
+        <a href="#feed" class="hover:text-evCyan transition">Posts</a>
+        <a href="#builds" class="hover:text-evCyan transition">Apps & Builds</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FULL POST READER MODAL -->
+  <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">
+        ✕
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       EASY CONTENT EDITOR:
+       To add a new post near the top of the website, copy one block inside
+       POSTS below, paste it at the very top of the list, and edit the text!
+       ===================================================================== -->
+  <script>
+    const POSTS = [
+      {
+        id: "wagoneer-s-obd2-android-auto",
+        pinned: true,
+        date: "December 2026",
+        category: "Apps & Builds",
+        title: "Building My Own Android Auto EV Telemetry App for the Wagoneer S",
+        summary: "When off-the-shelf apps didn't give me the exact live battery, trip efficiency, and ABRP telemetry integration I wanted on the Wagoneer S screen, I built a custom Kotlin Android Auto app from scratch.",
+        body: [
+          "One of the best parts of owning an EV like the 2024 Jeep Wagoneer S is tracking real-world efficiency—wall-to-wheels kWh usage, charging curves, and true cost per mile compared to gas.",
+          "To get live CAN/OBD2 data cleanly integrated into my workflow alongside A Better Routeplanner (ABRP), I've been developing a dedicated Kotlin Android Auto telemetry companion app that reads live adapter data, logs trip history, and calculates real fuel and emissions savings.",
+          "Stay tuned on the YouTube channel for a full walkthrough of how it works on the center screen during highway runs."
+        ],
+        youtubeId: "v8YSe6ygshQ",
+        youtubeLabel: "Watch Wagoneer S Tech Review on YouTube"
+      },
+      {
+        id: "wrangler-4xe-one-year-update",
+        pinned: false,
+        date: "November 2026",
+        category: "Wrangler 4xe",
+        title: "Jeep Wrangler Rubicon 4xe: Honest 1-Year Ownership & Electrical Update",
+        summary: "Breaking down what's been great on the trail and what turned into a major headache with persistent 12V battery drain and charging faults.",
+        body: [
+          "The Wrangler Rubicon 4xe delivers instant torque off-road and quiet electric commuting around town—when everything is working properly.",
+          "In Part 1 of my 1-year ownership review, I walk through the exact electrical and charging faults we ran into, what dealership visits looked like, and what every prospective 4xe buyer should check before signing."
+        ],
+        youtubeId: "JuJHcqOyUWA",
+        youtubeLabel: "Watch the 4xe 1-Year Review"
+      },
+      {
+        id: "wagoneer-s-600-mile-road-trip",
+        pinned: false,
+        date: "2026",
+        category: "Wagoneer S EV",
+        title: "600 Miles in the 2024 Jeep Wagoneer S: Real Range & Fast-Charging Numbers",
+        summary: "Forget brochure numbers—here is how the Launch Edition actually performs at 70+ mph across Pennsylvania highways and DC fast-charging hubs.",
+        body: [
+          "Highway speed and elevation changes tell the real story for any EV. On a 600-mile round trip across Pennsylvania, we logged efficiency leg by leg, tested charging curve speeds, and saw how smooth the 600-hp dual-motor setup is as a family cruiser.",
+          "Check out the full road-trip breakdown on the channel for charging times, adapter tips, and actual mi/kWh averages."
+        ],
+        youtubeId: "z4l7XZRonL0",
+        youtubeLabel: "Watch the 600-Mile Road Trip Video"
+      },
+      {
+        id: "ev-market-thoughts-2026",
+        pinned: false,
+        date: "2026",
+        category: "EV & Auto News",
+        title: "Why Used & Heavily Discounted First-Gen EVs Are the Sweet Spot Right Now",
+        summary: "With steep first-year depreciation on flagship EVs like the Wagoneer S, buyers willing to do their homework on software updates and charging infrastructure are getting massive value.",
+        body: [
+          "Watching EV pricing over the past year proves one thing: early depreciation creates huge opportunities if you know what hardware and software updates to look for.",
+          "Between NACS adapter access opening up Supercharger corridors and dealer software/module fixes resolving early launch bugs, buying smart can cut tens of thousands off original MSRP."
+        ],
+        youtubeId: "",
+        youtubeLabel: "Discuss on YouTube"
+      }
+    ];
+
+    const FEATURED_VIDEOS = [
+      {
+        id: "v8YSe6ygshQ",
+        title: "Letting My Jeep Park Itself! Wagoneer S Auto Parking & Tech Review",
+        tag: "Wagoneer S EV"
+      },
+      {
+        id: "JuJHcqOyUWA",
+        title: "Jeep Wrangler 4xe Review: From Dream Ride to Nightmare (1-Year Review)",
+        tag: "Wrangler 4xe"
+      },
+      {
+        id: "VUV4chZyRp4",
+        title: "First Accessories — New Jeep Wrangler Rubicon 4xe Mods",
+        tag: "Jeep Builds"
+      }
+    ];
+
+    const PROJECTS = [
+      {
+        badge: "ANDROID AUTO • KOTLIN",
+        title: "Wagoneer S OBD2 Telemetry Bridge",
+        description: "Custom Android Auto app reading live BLE OBD2 vehicle data, streaming telemetry to ABRP, and tracking real-world EV trip efficiency and cost savings.",
+        linkText: "See Video Updates",
+        linkUrl: "https://www.youtube.com/@AlrightLetsgetintoit"
+      },
+      {
+        badge: "WEB PLATFORM • FIREBASE",
+        title: "PAHSFootball.com Live Scoreboard",
+        description: "Real-time Pennsylvania high school football scoreboard, drive tracker, and community fan platform built on GitHub Pages and Firebase.",
+        linkText: "Visit PAHSFootball.com",
+        linkUrl: "https://pahsfootball.com"
+      },
+      {
+        badge: "HARDWARE • EMBEDDED",
+        title: "Custom E-Ink & Smart Dashboards",
+        description: "Flashed custom firmware and built serverless Cloudflare endpoints to render crisp live weather, sports, and telemetry dashboards.",
+        linkText: "More Builds on YouTube",
+        linkUrl: "https://www.youtube.com/@AlrightLetsgetintoit"
+      }
+    ];
+
+    // --- RENDER FUNCTIONS ---
+    const categoryBadgeColor = (cat) => {
+      if (cat === "Wagoneer S EV") return "bg-evCyan/15 text-evCyan border-evCyan/30";
+      if (cat === "Wrangler 4xe") return "bg-voltAmber/15 text-voltAmber border-voltAmber/30";
+      if (cat === "Apps & Builds") return "bg-emerald-500/15 text-emerald-300 border-emerald-500/30";
+      return "bg-purple-500/15 text-purple-300 border-purple-500/30";
+    };
+
+    function renderPosts(filter = "all") {
+      const featuredContainer = document.getElementById("featured-post");
+      const gridContainer = document.getElementById("posts-grid");
+
+      const filtered = filter === "all"
+        ? POSTS
+        : POSTS.filter(p => p.category === filter);
+
+      const pinnedPost = filter === "all" ? filtered.find(p => p.pinned) : null;
+      const regularPosts = pinnedPost ? filtered.filter(p => p.id !== pinnedPost.id) : filtered;
+
+      if (pinnedPost) {
+        featuredContainer.innerHTML = `
+          <article class="glass-card rounded-2xl p-6 sm:p-7 border-l-4 border-l-evCyan transition">
+            <div class="flex flex-wrap items-center gap-2.5 mb-3">
+              <span class="px-2.5 py-0.5 rounded bg-evCyan text-obsidian font-mono text-xs font-bold">PINNED TOP POST</span>
+              <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${categoryBadgeColor(pinnedPost.category)}">${pinnedPost.category}</span>
+              <span class="text-xs font-mono text-slate-400">${pinnedPost.date}</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-bold text-white">${pinnedPost.title}</h3>
+            <p class="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">${pinnedPost.summary}</p>
+            <div class="mt-5 flex flex-wrap items-center gap-3">
+              <button onclick="openPostModal('${pinnedPost.id}')" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">
+                Read Full Post →
+              </button>
+              ${pinnedPost.youtubeId ? `
+                <a href="https://www.youtube.com/watch?v=${pinnedPost.youtubeId}" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-sm font-semibold transition">
+                  ▶ ${pinnedPost.youtubeLabel}
+                </a>` : ""}
+            </div>
+          </article>
+        `;
+      } else {
+        featuredContainer.innerHTML = "";
+      }
+
+      gridContainer.innerHTML = regularPosts.map(post => `
+        <article class="glass-card rounded-2xl p-6 flex flex-col justify-between transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${categoryBadgeColor(post.category)}">${post.category}</span>
+              <span class="text-xs font-mono text-slate-400">${post.date}</span>
+            </div>
+            <h3 class="text-lg font-bold text-white leading-snug">${post.title}</h3>
+            <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">${post.summary}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <button onclick="openPostModal('${post.id}')" class="text-sm font-semibold text-evCyan hover:underline">
+              Read Discussion →
+            </button>
+            ${post.youtubeId ? `
+              <a href="https://www.youtube.com/watch?v=${post.youtubeId}" target="_blank" rel="noopener noreferrer"
+                 class="text-xs font-mono text-slate-400 hover:text-red-400 transition">
+                YouTube ↗
+              </a>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderVideos() {
+      const container = document.getElementById("videos-grid");
+      container.innerHTML = FEATURED_VIDEOS.map(v => `
+        <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
+          <div class="aspect-video w-full bg-slate-900">
+            <iframe class="w-full h-full"
+              src="https://www.youtube.com/embed/${v.id}"
+              title="${v.title}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy"></iframe>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-mono text-evCyan">${v.tag}</span>
+              <h3 class="mt-1 font-bold text-white text-sm leading-snug">${v.title}</h3>
+            </div>
+            <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener noreferrer"
+               class="mt-3 inline-block text-xs font-semibold text-slate-400 hover:text-white">
+              Open on YouTube ↗
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderProjects() {
+      const container = document.getElementById("projects-grid");
+      container.innerHTML = PROJECTS.map(proj => `
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="px-2.5 py-1 rounded bg-slate-800 text-evCyan font-mono text-xs font-semibold">${proj.badge}</span>
+            <h3 class="mt-3 text-lg font-bold text-white">${proj.title}</h3>
+            <p class="mt-2 text-sm text-slate-300 leading-relaxed">${proj.description}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-800/80">
+            <a href="${proj.linkUrl}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-evCyan hover:underline">
+              ${proj.linkText} →
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openPostModal(postId) {
+      const post = POSTS.find(p => p.id === postId);
+      if (!post) return;
+      const modal = document.getElementById("post-modal");
+      const body = document.getElementById("modal-body");
+
+      body.innerHTML = `
+        <div class="flex items-center gap-2 mb-3">
+          <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${categoryBadgeColor(post.category)}">${post.category}</span>
+          <span class="text-xs font-mono text-slate-400">${post.date}</span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-white leading-tight">${post.title}</h2>
+        <div class="mt-4 space-y-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+          ${post.body.map(paragraph => `<p>${paragraph}</p>`).join("")}
+        </div>
+        ${post.youtubeId ? `
+          <div class="mt-6 aspect-video w-full rounded-xl overflow-hidden border border-slate-800">
+            <iframe class="w-full h-full"
+              src="https://www.youtube.com/embed/${post.youtubeId}"
+              title="${post.title}"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen></iframe>
+          </div>
+        ` : ""}
+        <div class="mt-6 pt-4 border-t border-slate-800 flex justify-between items-center">
+          <a href="https://www.youtube.com/@AlrightLetsgetintoit" target="_blank" rel="noopener noreferrer"
+             class="text-sm font-semibold text-evCyan hover:underline">
+            Join the conversation on @AlrightLetsgetintoit →
+          </a>
+        </div>
+      `;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    document.getElementById("close-modal").addEventListener("click", () => {
+      const modal = document.getElementById("post-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.getElementById("modal-body").innerHTML = "";
+    });
+
+    document.getElementById("post-modal").addEventListener("click", (e) => {
+      if (e.target.id === "post-modal") {
+        document.getElementById("close-modal").click();
+      }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-evCyan", "text-obsidian");
+          b.classList.add("bg-slate-800", "text-slate-300");
+        });
+        btn.classList.remove("bg-slate-800", "text-slate-300");
+        btn.classList.add("bg-evCyan", "text-obsidian");
+        renderPosts(btn.dataset.filter);
+      });
+    });
+
+    // Initial render
+    renderPosts();
+    renderVideos();
+    renderProjects();
+  </script>
+</body>
+</html>
