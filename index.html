@@ -724,7 +724,7 @@
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import {
-      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc,
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc, getDocs,
       onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
@@ -760,6 +760,7 @@
     };
 
     let deletedStarterIds = JSON.parse(localStorage.getItem("algii_deleted_starter_ids") || "[]");
+    let dismissedYouTubeIds = JSON.parse(localStorage.getItem("algii_dismissed_yt_ids") || "[]");
     let firestorePosts = [];
     let allPosts = STARTER_POSTS.filter(p => !deletedStarterIds.includes(p.id));
     let usersList = [];
@@ -1552,7 +1553,24 @@
     });
 
     function syncAllPosts() {
-      allPosts = [...firestorePosts].sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
+      const sorted = [...firestorePosts].sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
+      const seenIds = new Set();
+      const seenYouTubeIds = new Set();
+      const deduped = [];
+
+      for (const post of sorted) {
+        if (!post || !post.id || seenIds.has(post.id)) continue;
+        seenIds.add(post.id);
+
+        const ytId = (post.youtubeId || "").trim();
+        if (ytId) {
+          if (seenYouTubeIds.has(ytId)) continue;
+          seenYouTubeIds.add(ytId);
+        }
+        deduped.push(post);
+      }
+
+      allPosts = deduped;
       renderPosts();
     }
 
@@ -1709,6 +1727,11 @@
           }
           syncAllPosts();
         } else {
+          const targetPost = firestorePosts.find(p => p.id === pendingDeleteId);
+          if (targetPost && targetPost.youtubeId && !dismissedYouTubeIds.includes(targetPost.youtubeId)) {
+            dismissedYouTubeIds.push(targetPost.youtubeId);
+            localStorage.setItem("algii_dismissed_yt_ids", JSON.stringify(dismissedYouTubeIds));
+          }
           await deleteDoc(doc(db, "posts", pendingDeleteId));
           firestorePosts = firestorePosts.filter(p => p.id !== pendingDeleteId);
           syncAllPosts();
@@ -1903,30 +1926,47 @@
       return topics.length > 0 ? topics[0].name : "YouTube";
     }
 
+    let isAutoPublishingVideos = false;
     async function maybeAutoPublishVideosToFirestore(videos) {
-      if (!isAdmin || !AUTO_YOUTUBE_CONFIG.autoPublishToFeed || !Array.isArray(videos) || videos.length === 0) return;
+      if (!isAdmin || !AUTO_YOUTUBE_CONFIG.autoPublishToFeed || isAutoPublishingVideos || !Array.isArray(videos) || videos.length === 0) return;
       const defaultCat = getDefaultYouTubeTopicName();
       if (!defaultCat) return;
 
-      const existingIds = new Set(allPosts.map(p => (p.youtubeId || "").trim()).filter(Boolean));
-      for (const vid of videos) {
-        if (!vid || !vid.id || existingIds.has(vid.id)) continue;
-        existingIds.add(vid.id);
-        try {
-          await addDoc(collection(db, "posts"), {
-            title: vid.title || "New Video on Alright, Let's Get Into It",
-            category: defaultCat,
-            body: `New upload from ${AUTO_YOUTUBE_CONFIG.handle}: https://www.youtube.com/watch?v=${vid.id}`,
-            youtubeId: vid.id,
-            photoUrl: "",
-            linkUrl: `https://www.youtube.com/watch?v=${vid.id}`,
-            pinned: false,
-            autoSynced: true,
-            publishedAt: vid.publishedAt || new Date().toISOString(),
-            dateLabel: vid.publishedLabel || new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
-            createdAt: serverTimestamp()
-          });
-        } catch (_) {}
+      isAutoPublishingVideos = true;
+      try {
+        const snap = await getDocs(collection(db, "posts"));
+        const existingYouTubeIds = new Set(
+          allPosts.map(p => (p.youtubeId || "").trim()).filter(Boolean)
+        );
+        snap.docs.forEach(d => {
+          const data = d.data() || {};
+          if (data.youtubeId) existingYouTubeIds.add(String(data.youtubeId).trim());
+        });
+
+        for (const vid of videos) {
+          const cleanId = vid && vid.id ? String(vid.id).trim() : "";
+          if (!cleanId) continue;
+          if (existingYouTubeIds.has(cleanId) || dismissedYouTubeIds.includes(cleanId)) continue;
+
+          existingYouTubeIds.add(cleanId);
+          try {
+            await setDoc(doc(db, "posts", `yt-${cleanId}`), {
+              title: vid.title || "New Video on Alright, Let's Get Into It",
+              category: defaultCat,
+              body: `New upload from ${AUTO_YOUTUBE_CONFIG.handle}: https://www.youtube.com/watch?v=${cleanId}`,
+              youtubeId: cleanId,
+              photoUrl: "",
+              linkUrl: `https://www.youtube.com/watch?v=${cleanId}`,
+              pinned: false,
+              autoSynced: true,
+              publishedAt: vid.publishedAt || new Date().toISOString(),
+              dateLabel: vid.publishedLabel || new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+              createdAt: serverTimestamp()
+            });
+          } catch (_) {}
+        }
+      } finally {
+        isAutoPublishingVideos = false;
       }
     }
 
