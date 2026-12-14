@@ -276,12 +276,9 @@
               <label class="block text-xs font-mono text-slate-400">Topic / Tag</label>
               <button id="inline-add-topic-toggle" type="button" class="text-[11px] font-mono text-evCyan hover:underline">+ New Tag</button>
             </div>
-            <select id="post-category"
+            <select id="post-category" required
                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan">
-              <option value="Wagoneer S EV">Wagoneer S EV</option>
-              <option value="YouTube">YouTube</option>
-              <option value="App Launch">App Launch</option>
-              <option value="EV & Auto News">EV & Auto News</option>
+              <option value="" disabled selected>No topics in Firestore yet — click + New Tag</option>
             </select>
             <div id="inline-topic-creator" class="hidden mt-2 p-2.5 rounded-xl bg-obsidian border border-slate-700 space-y-2">
               <div class="flex items-center gap-2">
@@ -376,10 +373,6 @@
 
       <div id="filter-bar" class="flex flex-wrap gap-2">
         <button data-filter="all" type="button" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-evCyan text-obsidian transition">All</button>
-        <button data-filter="Wagoneer S EV" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Wagoneer S EV</button>
-        <button data-filter="YouTube" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">YouTube</button>
-        <button data-filter="App Launch" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">App Launch</button>
-        <button data-filter="EV & Auto News" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">EV & Auto News</button>
       </div>
     </div>
 
@@ -798,26 +791,10 @@
       return "";
     }
 
-    const DEFAULT_TOPICS = [
-      { id: "wagoneer-s-ev", name: "Wagoneer S EV", color: "#38BDF8", builtin: true },
-      { id: "youtube", name: "YouTube", color: "#EF4444", builtin: true },
-      { id: "app-launch", name: "App Launch", color: "#F59E0B", builtin: true },
-      { id: "ev-auto-news", name: "EV & Auto News", color: "#10B981", builtin: true }
-    ];
-
-    let customTopics = [];
+    let firestoreTopics = [];
 
     function getAllTopics() {
-      const merged = [...DEFAULT_TOPICS];
-      customTopics.forEach(ct => {
-        const existingIdx = merged.findIndex(m => m.name.toLowerCase() === (ct.name || "").toLowerCase());
-        if (existingIdx >= 0) {
-          merged[existingIdx] = { ...merged[existingIdx], ...ct };
-        } else if (ct.name) {
-          merged.push(ct);
-        }
-      });
-      return merged;
+      return firestoreTopics.filter(t => t && t.name);
     }
 
     function hexToRgba(hex, alpha) {
@@ -846,17 +823,21 @@
     function renderTopicSelectorsAndFilters() {
       const topics = getAllTopics();
 
-      // 1. Update Post Composer Dropdown while preserving current selection
+      // 1. Update Post Composer Dropdown strictly from Firestore `topics`
       const selectEl = document.getElementById("post-category");
       if (selectEl) {
         const prevVal = selectEl.value;
-        selectEl.innerHTML = topics.map(t => `<option value="${t.name}">${t.name}</option>`).join("");
-        if (prevVal && topics.some(t => t.name === prevVal)) {
-          selectEl.value = prevVal;
+        if (topics.length === 0) {
+          selectEl.innerHTML = `<option value="" disabled selected>No topics in Firestore yet — click + New Tag</option>`;
+        } else {
+          selectEl.innerHTML = topics.map(t => `<option value="${t.name}">${t.name}</option>`).join("");
+          if (prevVal && topics.some(t => t.name === prevVal)) {
+            selectEl.value = prevVal;
+          }
         }
       }
 
-      // 2. Update Filter Bar Buttons
+      // 2. Update Filter Bar Buttons strictly from Firestore `topics`
       const filterBarEl = document.getElementById("filter-bar");
       if (filterBarEl) {
         if (currentFilter !== "all" && !topics.some(t => t.name === currentFilter)) {
@@ -866,25 +847,33 @@
         let html = `<button data-filter="all" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${allBtnActive ? "bg-evCyan text-obsidian" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}">All</button>`;
         html += topics.map(t => {
           const isActive = currentFilter === t.name;
+          const color = t.color || "#38BDF8";
           const activeStyle = isActive
-            ? `style="background-color: ${t.color}; color: #0B0F17;"`
-            : `style="border: 1px solid ${hexToRgba(t.color, 0.35)}; color: ${t.color};"`;
+            ? `style="background-color: ${color}; color: #0B0F17;"`
+            : `style="border: 1px solid ${hexToRgba(color, 0.35)}; color: ${color};"`;
           return `<button data-filter="${t.name}" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${isActive ? "" : "bg-slate-900/90 hover:bg-slate-800"}" ${activeStyle}>${t.name}</button>`;
         }).join("");
         filterBarEl.innerHTML = html;
       }
 
-      // 3. Update Admin Topic Tags List
+      // 3. Update Admin Topic Tags List strictly from Firestore `topics`
       const adminListEl = document.getElementById("admin-topics-list");
       if (adminListEl) {
-        adminListEl.innerHTML = topics.map(t => `
-          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold"
-               style="background-color: ${hexToRgba(t.color, 0.14)}; border-color: ${hexToRgba(t.color, 0.35)}; color: ${t.color};">
-            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${t.color};"></span>
-            <span>${t.name}</span>
-            ${!t.builtin ? `<button data-del-topic-id="${t.id}" type="button" class="del-topic-btn ml-1 text-[11px] font-mono text-red-400 hover:text-red-300" title="Remove custom tag">✕</button>` : ""}
-          </div>
-        `).join("");
+        if (topics.length === 0) {
+          adminListEl.innerHTML = `<p class="text-xs text-slate-400">No topics saved in Firestore yet. Add your first topic tag above.</p>`;
+        } else {
+          adminListEl.innerHTML = topics.map(t => {
+            const color = t.color || "#38BDF8";
+            return `
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold"
+                   style="background-color: ${hexToRgba(color, 0.14)}; border-color: ${hexToRgba(color, 0.35)}; color: ${color};">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color};"></span>
+                <span>${t.name}</span>
+                <button data-del-topic-id="${t.id}" type="button" class="del-topic-btn ml-1 text-[11px] font-mono text-red-400 hover:text-red-300" title="Remove topic from Firestore">✕</button>
+              </div>
+            `;
+          }).join("");
+        }
       }
     }
 
@@ -1531,6 +1520,10 @@
     document.getElementById("post-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdmin) return;
+      if (!document.getElementById("post-category").value) {
+        alert("Please add and select a topic tag first using + New Tag.");
+        return;
+      }
 
       const editId = document.getElementById("edit-post-id").value;
       const finalPhoto = uploadedPhotoDataUrl || document.getElementById("post-photo-url").value.trim();
@@ -1744,8 +1737,8 @@
           nameEl.value = "";
           document.getElementById("inline-topic-creator").classList.add("hidden");
           // Optimistically select it in dropdown
-          if (!customTopics.some(t => t.name.toLowerCase() === savedName.toLowerCase())) {
-            customTopics.push({ id: savedName.toLowerCase(), name: savedName, color: colorEl.value });
+          if (!firestoreTopics.some(t => (t.name || "").toLowerCase() === savedName.toLowerCase())) {
+            firestoreTopics.push({ id: savedName.toLowerCase(), name: savedName, color: colorEl.value });
           }
           renderTopicSelectorsAndFilters();
           document.getElementById("post-category").value = savedName;
@@ -1757,10 +1750,11 @@
 
     // Subscribe to Firestore `topics` collection for all visitors
     onSnapshot(collection(db, "topics"), (snap) => {
-      customTopics = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      firestoreTopics = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       renderTopicSelectorsAndFilters();
       renderPosts();
     }, () => {
+      firestoreTopics = [];
       renderTopicSelectorsAndFilters();
     });
 
