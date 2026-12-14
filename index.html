@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Alright, Let's Get Into It | WagoneerSEV, WGS Comp & YouTube</title>
   <meta name="description" content="Alright, Let's Get Into It YouTube channel updates, 2024 Jeep Wagoneer S EV insights, and the WagoneerSEV (WGS Comp) Android/Android Auto telemetry app." />
+  <link rel="icon" type="image/png" href="Logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,12 +49,10 @@
 
   <!-- TOP NAVIGATION -->
   <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-obsidian/90 backdrop-blur-md">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-evCyan to-blue-600 flex items-center justify-center font-mono font-bold text-obsidian text-sm shadow-lg shadow-evCyan/20">
-          ALGII
-        </div>
-        <div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group min-w-0">
+        <img src="Logo.png" alt="Alright, Let's Get Into It Logo" class="w-9 h-9 rounded-lg object-cover border border-evCyan/40 shadow-lg shadow-evCyan/20 shrink-0" />
+        <div class="truncate">
           <span class="font-extrabold tracking-tight text-white group-hover:text-evCyan transition">Alright, Let's Get Into It</span>
           <span class="hidden sm:inline-block ml-2 text-xs font-mono text-slate-400">@AlrightLetsgetintoit</span>
         </div>
@@ -65,29 +64,44 @@
         <a href="#wagoneersev" class="hover:text-evCyan transition">WagoneerSEV (WGS Comp)</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="header-add-btn" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-lg bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="header-add-btn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
           <span>+ Add Post</span>
         </button>
-        <button id="admin-logout-btn" class="hidden px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-amber-400 border border-amber-500/30 transition">
-          Log Out
+        <button id="header-admin-menu-btn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold transition">
+          <span>Admin Menu</span>
         </button>
+
+        <!-- Member / Account Controls -->
+        <button id="member-auth-btn" type="button" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition">
+          Sign In / Join
+        </button>
+        <div id="member-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs">
+          <span id="member-display-name" class="font-semibold text-evCyan max-w-[120px] truncate"></span>
+          <button id="sign-out-btn" type="button" class="text-slate-400 hover:text-red-400 font-mono text-[11px]">Sign Out</button>
+        </div>
+
         <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-sm font-semibold transition shadow-md shadow-red-600/20">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-semibold transition shadow-md shadow-red-600/20">
+          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
           <span>Subscribe</span>
         </a>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- BANNED USER NOTICE BANNER -->
+  <div id="banned-banner" class="hidden bg-red-950/90 border-b border-red-500/40 text-red-200 px-4 py-3 text-center text-xs sm:text-sm font-medium">
+    Your account (<span id="banned-uid-display" class="font-mono"></span>) has been restricted by the site administrator.
+  </div>
+
+  <!-- HERO WITH LOGO.PNG & LOGO1.MP4 -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-6">
-    <div class="glass-card rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-      <div class="max-w-2xl">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-evCyan/10 border border-evCyan/30 text-evCyan font-mono text-xs mb-4">
-          <span class="w-2 h-2 rounded-full bg-evCyan animate-pulse"></span>
-          2024 JEEP WAGONEER S EV • WAGONEERSEV (WGS COMP) • YOUTUBE
+    <div class="glass-card rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7">
+        <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-evCyan/10 border border-evCyan/30 text-evCyan font-mono text-xs mb-4">
+          <img src="Logo.png" alt="Channel Icon" class="w-4 h-4 rounded-full object-cover" />
+          <span>2024 JEEP WAGONEER S EV • WAGONEERSEV (WGS COMP) • YOUTUBE</span>
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
           Wagoneer S EV testing, WGS Comp telemetry, and YouTube updates.
@@ -95,17 +109,32 @@
         <p class="mt-3 text-slate-300 text-base leading-relaxed">
           The official hub for <strong class="text-white">Alright, Let's Get Into It</strong>—covering real-world <span class="text-evCyan font-medium">2024 Jeep Wagoneer S</span> drives, development updates on <span class="text-voltAmber font-medium">WagoneerSEV (WGS Comp)</span>, and videos from <span class="text-white font-medium">@AlrightLetsgetintoit</span>.
         </p>
+
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
+             class="text-center px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition shadow-lg shadow-red-600/20">
+            Subscribe on YouTube
+          </a>
+          <a href="#wagoneersev"
+             class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
+            WagoneerSEV App
+          </a>
+        </div>
       </div>
 
-      <div class="flex flex-wrap sm:flex-nowrap gap-3 w-full lg:w-auto">
-        <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
-           class="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition shadow-lg shadow-red-600/20">
-          Subscribe on YouTube
-        </a>
-        <a href="#wagoneersev"
-           class="flex-1 sm:flex-initial text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
-          WagoneerSEV App
-        </a>
+      <!-- Channel Logo Video Showcase (Logo1.mp4) -->
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl overflow-hidden border border-slate-700/80 bg-obsidian shadow-xl">
+          <video src="Logo1.mp4" poster="Logo.png" autoplay loop muted playsinline controls
+                 class="w-full aspect-video object-cover bg-black"></video>
+          <div class="px-4 py-2.5 bg-slate-900/90 flex items-center justify-between text-xs font-mono text-slate-400">
+            <span class="flex items-center gap-2">
+              <img src="Logo.png" alt="ALGII" class="w-5 h-5 rounded object-cover" />
+              <span>@AlrightLetsgetintoit</span>
+            </span>
+            <span class="text-evCyan">LOGO REEL</span>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -113,12 +142,63 @@
   <!-- MAIN FEED -->
   <main id="feed" class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex-1 w-full">
 
+    <!-- ADMIN MENU PANEL (VISIBLE WHEN LOGGED IN AS ADMIN) -->
+    <section id="admin-menu-panel" class="hidden mb-8 glass-card rounded-2xl p-6 border-2 border-voltAmber/50 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-800">
+        <div>
+          <span class="px-2.5 py-0.5 rounded bg-voltAmber/20 text-voltAmber font-mono text-xs font-bold">ADMIN CONTROL MENU</span>
+          <h2 class="mt-1 text-xl font-bold text-white">Posts & User Moderation</h2>
+          <p class="text-xs text-slate-400 font-mono">Signed in as: <span id="admin-session-email"></span> • UID: <span id="admin-session-uid"></span></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="panel-new-post-btn" type="button" class="px-4 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
+            + New Post
+          </button>
+          <button id="close-admin-panel-btn" type="button" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">
+            Hide Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- Ban User by UID Quick Form -->
+      <div class="mt-5">
+        <h3 class="text-sm font-bold text-white mb-2">Ban or Unban User by UID</h3>
+        <form id="ban-uid-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <input id="ban-target-uid" type="text" required placeholder="Enter Firebase User UID to ban..."
+                 class="sm:col-span-5 px-3.5 py-2 rounded-xl bg-obsidian border border-slate-700 text-white text-xs font-mono focus:outline-none focus:border-voltAmber" />
+          <input id="ban-target-reason" type="text" placeholder="Optional reason (e.g., spam)"
+                 class="sm:col-span-4 px-3.5 py-2 rounded-xl bg-obsidian border border-slate-700 text-white text-xs focus:outline-none focus:border-voltAmber" />
+          <button type="submit" class="sm:col-span-3 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">
+            Ban UID
+          </button>
+        </form>
+        <p id="ban-status-msg" class="hidden mt-2 text-xs font-mono"></p>
+      </div>
+
+      <!-- Registered Users & Banned UIDs List -->
+      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <h3 class="text-sm font-bold text-white mb-3">Site Users (<span id="users-count">0</span>)</h3>
+          <div id="admin-users-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <p class="text-xs text-slate-400">No user profiles recorded yet.</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-bold text-red-400 mb-3">Banned UIDs (<span id="banned-count">0</span>)</h3>
+          <div id="admin-banned-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            <p class="text-xs text-slate-400">No banned UIDs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- EASY ADD / EDIT POST COMPOSER (ADMIN ONLY) -->
     <section id="admin-composer" class="hidden mb-8 glass-card rounded-2xl p-6 border-2 border-evCyan/50 shadow-xl shadow-evCyan/10">
       <div class="flex items-center justify-between mb-4">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <h2 id="composer-heading" class="text-lg font-bold text-white">New Post</h2>
+          <h2 id="composer-heading" class="text-lg font-bold text-white">Add New Post</h2>
         </div>
         <button id="cancel-edit-btn" type="button" class="text-xs font-mono text-slate-400 hover:text-white">
           Close / Cancel
@@ -130,8 +210,8 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
-            <label class="block text-xs font-mono text-slate-400 mb-1">Title</label>
-            <input id="post-title" type="text" required placeholder="e.g., Live BLE OBD2 Battery Telemetry in WGS Comp..."
+            <label class="block text-xs font-mono text-slate-400 mb-1">Post Title</label>
+            <input id="post-title" type="text" required placeholder="e.g., WagoneerSEV (WGS Comp) Telemetry Update..."
                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
           </div>
           <div>
@@ -146,21 +226,25 @@
         </div>
 
         <div>
-          <label class="block text-xs font-mono text-slate-400 mb-1">Paragraph / Notes</label>
-          <textarea id="post-body" rows="4" required placeholder="Write your update, trip notes, or app release details..."
+          <label class="block text-xs font-mono text-slate-400 mb-1">Body / Paragraph / Notes</label>
+          <textarea id="post-body" rows="4" required placeholder="Write your post body, EV test notes, or app update..."
                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan"></textarea>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-mono text-slate-400 mb-1">YouTube Video Link or ID (Optional)</label>
+            <label class="block text-xs font-mono text-slate-400 mb-1">YouTube Video Link or ID (with Live Preview)</label>
             <input id="post-youtube" type="text" placeholder="https://www.youtube.com/watch?v=..."
                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
           </div>
           <div>
-            <label class="block text-xs font-mono text-slate-400 mb-1">Photo URL (Optional)</label>
-            <input id="post-photo-url" type="url" placeholder="https://..."
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+            <label class="block text-xs font-mono text-slate-400 mb-1">Attach Photo (Upload File or Paste URL)</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="post-photo-file" type="file" accept="image/*"
+                     class="w-full sm:w-1/2 px-2.5 py-2 rounded-xl bg-obsidian border border-slate-700 text-slate-300 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-evCyan hover:file:bg-slate-700" />
+              <input id="post-photo-url" type="url" placeholder="or paste photo URL..."
+                     class="w-full sm:w-1/2 px-3 py-2 rounded-xl bg-obsidian border border-slate-700 text-white text-xs focus:outline-none focus:border-evCyan" />
+            </div>
           </div>
         </div>
 
@@ -168,6 +252,27 @@
           <label class="block text-xs font-mono text-slate-400 mb-1">Extra Link URL (Optional - YouTube, GitHub, etc.)</label>
           <input id="post-link-url" type="url" placeholder="https://..."
                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+        </div>
+
+        <!-- LIVE PREVIEW AREA FOR PHOTO & YOUTUBE VIDEO -->
+        <div id="composer-preview-box" class="hidden rounded-xl border border-slate-800 bg-obsidian/80 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-mono text-evCyan">POST ATTACHMENT PREVIEW</span>
+            <button id="clear-photo-preview-btn" type="button" class="hidden text-xs font-mono text-red-400 hover:underline">Remove Photo</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="photo-preview-wrap" class="hidden">
+              <p class="text-[11px] font-mono text-slate-400 mb-1">Photo Preview</p>
+              <img id="photo-preview-img" src="" alt="Preview" class="w-full aspect-video object-cover rounded-lg border border-slate-800" />
+            </div>
+            <div id="yt-preview-wrap" class="hidden">
+              <p class="text-[11px] font-mono text-slate-400 mb-1">YouTube Video Preview</p>
+              <div class="aspect-video w-full rounded-lg overflow-hidden border border-slate-800">
+                <iframe id="yt-preview-iframe" src="" class="w-full h-full" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
@@ -191,7 +296,7 @@
           <h2 class="text-2xl font-bold text-white tracking-tight">Latest Updates</h2>
           <p class="text-sm text-slate-400">Posts, photos, YouTube links, and WagoneerSEV progress</p>
         </div>
-        <button id="feed-add-btn" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
+        <button id="feed-add-btn" type="button" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
           <span>+ Add Post</span>
         </button>
       </div>
@@ -213,9 +318,12 @@
     <!-- YOUTUBE VIDEOS -->
     <section id="videos" class="mt-16 pt-10 border-t border-slate-800/80">
       <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div>
-          <h2 class="text-2xl font-bold text-white tracking-tight">Alright, Let's Get Into It on YouTube</h2>
-          <p class="text-sm text-slate-400">Recent uploads and highlights from @AlrightLetsgetintoit</p>
+        <div class="flex items-center gap-3">
+          <img src="Logo.png" alt="ALGII Channel Icon" class="w-10 h-10 rounded-xl object-cover border border-slate-700" />
+          <div>
+            <h2 class="text-2xl font-bold text-white tracking-tight">Alright, Let's Get Into It on YouTube</h2>
+            <p class="text-sm text-slate-400">Recent uploads and highlights from @AlrightLetsgetintoit</p>
+          </div>
         </div>
         <div class="flex items-center gap-4">
           <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer"
@@ -256,13 +364,14 @@
   <!-- FOOTER -->
   <footer class="border-t border-slate-800/80 bg-obsidian py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
-      <div>
+      <div class="flex items-center gap-2.5">
+        <img src="Logo.png" alt="ALGII" class="w-6 h-6 rounded object-cover" />
         <span class="font-bold text-white">Alright, Let's Get Into It</span> • <span class="font-mono text-xs">algiimedia.com</span>
       </div>
       <div class="flex items-center gap-5">
         <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hover:text-evCyan transition">Subscribe</a>
         <a href="#wagoneersev" class="hover:text-evCyan transition">WagoneerSEV</a>
-        <button id="open-login-btn" class="text-xs font-mono text-slate-500 hover:text-evCyan transition">Admin Login</button>
+        <button id="open-admin-login-btn" type="button" class="text-xs font-mono text-slate-400 hover:text-evCyan transition">Admin Login</button>
       </div>
     </div>
   </footer>
@@ -270,24 +379,35 @@
   <!-- FULL POST MODAL -->
   <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
-      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
+      <button id="close-modal" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
       <div id="modal-body"></div>
     </div>
   </div>
 
-  <!-- ADMIN LOGIN MODAL -->
-  <div id="login-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+  <!-- SITE SIGN UP & SIGN IN MODAL (FOR MEMBERS & ADMIN) -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
-      <button id="close-login-modal" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
-      <h2 class="text-xl font-bold text-white">Admin Sign In</h2>
-      <p class="text-xs text-slate-400 mt-1">Sign in with your admin account to add or edit posts</p>
+      <button id="close-auth-modal" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
 
+      <div class="flex items-center gap-2.5 mb-2">
+        <img src="Logo.png" alt="ALGII" class="w-8 h-8 rounded-lg object-cover" />
+        <h2 id="auth-modal-title" class="text-xl font-bold text-white">Sign In</h2>
+      </div>
+      <p id="auth-modal-subtitle" class="text-xs text-slate-400">Access your Alright, Let's Get Into It account</p>
+
+      <!-- Mode Switcher: Sign In vs Create Account -->
+      <div class="mt-4 grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-obsidian border border-slate-800 text-xs font-semibold">
+        <button id="tab-signin" type="button" class="py-2 rounded-lg bg-evCyan text-obsidian transition">Sign In</button>
+        <button id="tab-signup" type="button" class="py-2 rounded-lg text-slate-400 hover:text-white transition">Create Account</button>
+      </div>
+
+      <!-- Google & Apple OAuth Buttons -->
       <div class="mt-4 space-y-2.5">
-        <button id="google-login-btn" type="button"
+        <button id="google-auth-btn" type="button"
                 class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-semibold text-sm transition flex items-center justify-center gap-2">
           <span>Continue with Google</span>
         </button>
-        <button id="apple-login-btn" type="button"
+        <button id="apple-auth-btn" type="button"
                 class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-semibold text-sm transition flex items-center justify-center gap-2">
           <span>Continue with Apple</span>
         </button>
@@ -295,35 +415,43 @@
 
       <div class="my-4 flex items-center gap-3 text-xs text-slate-500 font-mono">
         <div class="flex-1 h-px bg-slate-800"></div>
-        <span>OR EMAIL</span>
+        <span>EMAIL & PASSWORD</span>
         <div class="flex-1 h-px bg-slate-800"></div>
       </div>
 
-      <form id="login-form" class="space-y-4">
+      <form id="email-auth-form" class="space-y-3.5">
+        <div id="signup-name-field" class="hidden">
+          <label class="block text-xs font-mono text-slate-400 mb-1">Display Name / Username</label>
+          <input id="auth-display-name" type="text" placeholder="e.g., JeepFanPA"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+        </div>
         <div>
           <label class="block text-xs font-mono text-slate-400 mb-1">Email</label>
-          <input id="login-email" type="email" value="algii2024@gmail.com" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+          <input id="auth-email" type="email" value="algii2024@gmail.com" required
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
         </div>
         <div>
           <label class="block text-xs font-mono text-slate-400 mb-1">Password</label>
-          <input id="login-password" type="password" required class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+          <input id="auth-password" type="password" required minlength="6"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
         </div>
-        <p id="login-error" class="hidden text-xs text-red-400"></p>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian font-bold text-sm transition">
-          Sign In with Email
+        <p id="auth-error" class="hidden text-xs text-red-400"></p>
+        <button id="email-auth-submit" type="submit"
+                class="w-full py-2.5 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian font-bold text-sm transition">
+          Sign In
         </button>
       </form>
     </div>
   </div>
 
-  <!-- CONFIRM DELETE POPUP MODAL -->
+  <!-- CONFIRM DELETE POST MODAL -->
   <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="glass-card rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
       <h3 class="text-lg font-bold text-white">Are you sure you want to delete this post?</h3>
       <p class="text-xs text-slate-400 mt-2">This action cannot be undone.</p>
       <div class="mt-5 flex justify-center gap-3">
-        <button id="confirm-delete-yes" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition">Yes, Delete</button>
-        <button id="confirm-delete-no" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">No</button>
+        <button id="confirm-delete-yes" type="button" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white text-sm font-bold transition">Yes, Delete</button>
+        <button id="confirm-delete-no" type="button" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold transition">No</button>
       </div>
     </div>
   </div>
@@ -332,11 +460,12 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import {
-      getAuth, signInWithEmailAndPassword, signInWithPopup,
-      GoogleAuthProvider, OAuthProvider, signOut, onAuthStateChanged
+      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      updateProfile, signInWithPopup, GoogleAuthProvider, OAuthProvider,
+      signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
     import {
-      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
+      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, setDoc,
       onSnapshot, query, orderBy, serverTimestamp
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
@@ -364,7 +493,7 @@
         title: "WagoneerSEV (WGS Comp) — Trip Efficiency & Savings Tracker",
         body: "Developing WagoneerSEV (WGS Comp) in Kotlin for Android and Android Auto to log trip efficiency and calculate fuel and emissions savings for the 2024 Jeep Wagoneer S.",
         youtubeId: "v8YSe6ygshQ",
-        photoUrl: "",
+        photoUrl: "Logo.png",
         linkUrl: "https://www.youtube.com/@AlrightLetsgetintoit"
       },
       {
@@ -387,9 +516,17 @@
     ];
 
     let allPosts = [...STARTER_POSTS];
+    let usersList = [];
+    let bannedMap = {};
     let currentFilter = "all";
     let currentUser = null;
+    let isAdmin = false;
+    let isBanned = false;
     let pendingDeleteId = null;
+    let authMode = "signin"; // "signin" or "signup"
+    let uploadedPhotoDataUrl = "";
+    let unsubUsers = null;
+    let unsubBanned = null;
 
     function parseYouTubeId(input) {
       if (!input) return "";
@@ -424,7 +561,7 @@
       }
       if (post.photoUrl) {
         return `
-          <div class="mb-3 rounded-xl overflow-hidden aspect-video bg-slate-900">
+          <div class="mb-3 rounded-xl overflow-hidden aspect-video bg-slate-900 cursor-pointer open-post-btn" data-open-id="${post.id}">
             <img src="${post.photoUrl}" alt="${post.title}" class="w-full h-full object-cover" loading="lazy" />
           </div>`;
       }
@@ -451,10 +588,10 @@
                 <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${badgeStyle(pinned.category)}">${pinned.category}</span>
                 <span class="text-xs font-mono text-slate-400">${pinned.dateLabel || ""}</span>
               </div>
-              ${currentUser ? `
+              ${isAdmin ? `
                 <div class="flex items-center gap-2">
-                  <button data-edit-id="${pinned.id}" class="edit-post-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-evCyan">Edit</button>
-                  <button data-delete-id="${pinned.id}" class="delete-post-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-red-900/50 text-xs font-mono text-red-400">Delete</button>
+                  <button data-edit-id="${pinned.id}" type="button" class="edit-post-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-mono text-evCyan">Edit</button>
+                  <button data-delete-id="${pinned.id}" type="button" class="delete-post-btn px-2.5 py-1 rounded bg-slate-800 hover:bg-red-900/50 text-xs font-mono text-red-400">Delete</button>
                 </div>` : ""}
             </div>
             ${pinned.photoUrl && !pinned.youtubeId ? `
@@ -464,7 +601,7 @@
             <h3 class="text-xl sm:text-2xl font-bold text-white">${pinned.title}</h3>
             <p class="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">${snippet(pinned.body)}</p>
             <div class="mt-5 flex flex-wrap items-center gap-3">
-              <button data-open-id="${pinned.id}" class="open-post-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">
+              <button data-open-id="${pinned.id}" type="button" class="open-post-btn px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold transition">
                 Read Post →
               </button>
               ${pinned.youtubeId ? `
@@ -497,13 +634,13 @@
           </div>
 
           <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-2">
-            <button data-open-id="${post.id}" class="open-post-btn text-sm font-semibold text-evCyan hover:underline">
+            <button data-open-id="${post.id}" type="button" class="open-post-btn text-sm font-semibold text-evCyan hover:underline">
               Read Post →
             </button>
             <div class="flex items-center gap-2">
-              ${currentUser ? `
-                <button data-edit-id="${post.id}" class="edit-post-btn text-xs font-mono text-amber-400 hover:underline">Edit</button>
-                <button data-delete-id="${post.id}" class="delete-post-btn text-xs font-mono text-red-400 hover:underline">Del</button>
+              ${isAdmin ? `
+                <button data-edit-id="${post.id}" type="button" class="edit-post-btn text-xs font-mono text-amber-400 hover:underline">Edit</button>
+                <button data-delete-id="${post.id}" type="button" class="delete-post-btn text-xs font-mono text-red-400 hover:underline">Del</button>
               ` : (post.linkUrl ? `<a href="${post.linkUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-slate-400 hover:text-evCyan">Link ↗</a>` : "")}
             </div>
           </div>
@@ -557,16 +694,58 @@
       modal.classList.add("flex");
     }
 
+    function updateComposerPreview() {
+      const ytVal = document.getElementById("post-youtube").value;
+      const photoUrlVal = document.getElementById("post-photo-url").value.trim();
+      const activePhoto = uploadedPhotoDataUrl || photoUrlVal;
+      const ytId = parseYouTubeId(ytVal);
+
+      const box = document.getElementById("composer-preview-box");
+      const photoWrap = document.getElementById("photo-preview-wrap");
+      const photoImg = document.getElementById("photo-preview-img");
+      const clearPhotoBtn = document.getElementById("clear-photo-preview-btn");
+      const ytWrap = document.getElementById("yt-preview-wrap");
+      const ytIframe = document.getElementById("yt-preview-iframe");
+
+      if (activePhoto) {
+        photoImg.src = activePhoto;
+        photoWrap.classList.remove("hidden");
+        clearPhotoBtn.classList.remove("hidden");
+      } else {
+        photoImg.src = "";
+        photoWrap.classList.add("hidden");
+        clearPhotoBtn.classList.add("hidden");
+      }
+
+      if (ytId) {
+        const nextSrc = `https://www.youtube.com/embed/${ytId}`;
+        if (ytIframe.src !== nextSrc) ytIframe.src = nextSrc;
+        ytWrap.classList.remove("hidden");
+      } else {
+        ytIframe.src = "";
+        ytWrap.classList.add("hidden");
+      }
+
+      box.classList.toggle("hidden", !activePhoto && !ytId);
+    }
+
     function openComposer(post = null) {
+      if (!isAdmin) return;
       const composer = document.getElementById("admin-composer");
       composer.classList.remove("hidden");
+      uploadedPhotoDataUrl = "";
+      document.getElementById("post-photo-file").value = "";
+
       if (post) {
         document.getElementById("edit-post-id").value = post.id;
         document.getElementById("post-title").value = post.title;
         document.getElementById("post-category").value = post.category;
         document.getElementById("post-body").value = post.body;
         document.getElementById("post-youtube").value = post.youtubeId ? `https://www.youtube.com/watch?v=${post.youtubeId}` : "";
-        document.getElementById("post-photo-url").value = post.photoUrl || "";
+        document.getElementById("post-photo-url").value = (post.photoUrl && !post.photoUrl.startsWith("data:")) ? post.photoUrl : "";
+        if (post.photoUrl && post.photoUrl.startsWith("data:")) {
+          uploadedPhotoDataUrl = post.photoUrl;
+        }
         document.getElementById("post-link-url").value = post.linkUrl || "";
         document.getElementById("post-pinned").checked = !!post.pinned;
         document.getElementById("composer-heading").textContent = "Edit Post";
@@ -574,9 +753,10 @@
       } else {
         document.getElementById("post-form").reset();
         document.getElementById("edit-post-id").value = "";
-        document.getElementById("composer-heading").textContent = "New Post";
+        document.getElementById("composer-heading").textContent = "Add New Post";
         document.getElementById("publish-btn").textContent = "Publish Post";
       }
+      updateComposerPreview();
       composer.scrollIntoView({ behavior: "smooth" });
     }
 
@@ -591,18 +771,167 @@
       document.getElementById("delete-modal").classList.add("flex");
     }
 
-    onAuthStateChanged(auth, (user) => {
-      currentUser = user;
-      const showAdmin = !!user;
-      document.getElementById("header-add-btn").classList.toggle("hidden", !showAdmin);
-      document.getElementById("header-add-btn").classList.toggle("inline-flex", showAdmin);
-      document.getElementById("feed-add-btn").classList.toggle("hidden", !showAdmin);
-      document.getElementById("feed-add-btn").classList.toggle("inline-flex", showAdmin);
-      document.getElementById("admin-logout-btn").classList.toggle("hidden", !showAdmin);
-      if (!showAdmin) {
-        document.getElementById("admin-composer").classList.add("hidden");
+    function renderAdminLists() {
+      const usersEl = document.getElementById("admin-users-list");
+      const bannedEl = document.getElementById("admin-banned-list");
+      document.getElementById("users-count").textContent = usersList.length;
+      const bannedEntries = Object.entries(bannedMap);
+      document.getElementById("banned-count").textContent = bannedEntries.length;
+
+      if (usersList.length === 0) {
+        usersEl.innerHTML = `<p class="text-xs text-slate-400">No user profiles recorded yet.</p>`;
+      } else {
+        usersEl.innerHTML = usersList.map(u => {
+          const uid = u.uid || u.id;
+          const userBanned = !!bannedMap[uid];
+          return `
+            <div class="p-3 rounded-xl bg-obsidian border border-slate-800 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-white truncate">${u.displayName || u.email || "User"}</div>
+                <div class="text-[11px] text-slate-400 truncate">${u.email || ""}</div>
+                <div class="text-[10px] font-mono text-slate-500 truncate">UID: ${uid}</div>
+              </div>
+              <button data-uid="${uid}" data-ban="${!userBanned}" type="button"
+                      class="toggle-ban-btn shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-mono font-bold transition ${userBanned ? "bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30" : "bg-red-600/20 text-red-300 hover:bg-red-600/30"}">
+                ${userBanned ? "Unban" : "Ban"}
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".toggle-ban-btn").forEach(btn => {
+          btn.addEventListener("click", () => setUserBanStatus(btn.dataset.uid, btn.dataset.ban === "true", "Banned by admin"));
+        });
       }
+
+      if (bannedEntries.length === 0) {
+        bannedEl.innerHTML = `<p class="text-xs text-slate-400">No banned UIDs.</p>`;
+      } else {
+        bannedEl.innerHTML = bannedEntries.map(([uid, info]) => `
+          <div class="p-3 rounded-xl bg-red-950/30 border border-red-500/30 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-mono text-red-300 truncate">${uid}</div>
+              <div class="text-[11px] text-slate-400 truncate">${info.reason || "Banned by admin"}</div>
+            </div>
+            <button data-unban-uid="${uid}" type="button"
+                    class="unban-uid-btn shrink-0 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-[11px] font-mono font-bold">
+              Unban
+            </button>
+          </div>
+        `).join("");
+
+        document.querySelectorAll(".unban-uid-btn").forEach(btn => {
+          btn.addEventListener("click", () => setUserBanStatus(btn.dataset.unbanUid, false));
+        });
+      }
+    }
+
+    async function setUserBanStatus(targetUid, ban, reason = "") {
+      if (!isAdmin || !targetUid) return;
+      const cleanUid = targetUid.trim();
+      const statusMsg = document.getElementById("ban-status-msg");
+      try {
+        if (ban) {
+          await setDoc(doc(db, "bannedUsers", cleanUid), {
+            uid: cleanUid,
+            reason: reason.trim() || "Banned by admin",
+            bannedAt: serverTimestamp(),
+            bannedBy: currentUser.uid
+          });
+          statusMsg.textContent = `Banned UID: ${cleanUid}`;
+          statusMsg.className = "mt-2 text-xs font-mono text-red-400";
+        } else {
+          await deleteDoc(doc(db, "bannedUsers", cleanUid));
+          statusMsg.textContent = `Unbanned UID: ${cleanUid}`;
+          statusMsg.className = "mt-2 text-xs font-mono text-emerald-400";
+        }
+        statusMsg.classList.remove("hidden");
+      } catch (err) {
+        statusMsg.textContent = "Error: " + err.message;
+        statusMsg.className = "mt-2 text-xs font-mono text-red-400";
+        statusMsg.classList.remove("hidden");
+      }
+    }
+
+    async function recordUserProfile(user, explicitName = "") {
+      if (!user || user.isAnonymous) return;
+      try {
+        await setDoc(doc(db, "users", user.uid), {
+          uid: user.uid,
+          email: user.email || "",
+          displayName: explicitName || user.displayName || (user.email ? user.email.split("@")[0] : "Member"),
+          lastLoginAt: serverTimestamp()
+        }, { merge: true });
+      } catch (_) {}
+    }
+
+    function applyAuthUi() {
+      const signedIn = !!currentUser;
+      isAdmin = signedIn && ((currentUser.email && currentUser.email.toLowerCase() === "algii2024@gmail.com") || false);
+
+      document.getElementById("member-auth-btn").classList.toggle("hidden", signedIn);
+      document.getElementById("member-badge").classList.toggle("hidden", !signedIn);
+      document.getElementById("member-badge").classList.toggle("flex", signedIn);
+      if (signedIn) {
+        document.getElementById("member-display-name").textContent = currentUser.displayName || currentUser.email || currentUser.uid;
+      }
+
+      document.getElementById("header-add-btn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("header-add-btn").classList.toggle("inline-flex", isAdmin);
+      document.getElementById("feed-add-btn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("feed-add-btn").classList.toggle("inline-flex", isAdmin);
+      document.getElementById("header-admin-menu-btn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("header-admin-menu-btn").classList.toggle("inline-flex", isAdmin);
+
+      if (isAdmin) {
+        document.getElementById("admin-session-email").textContent = currentUser.email || "";
+        document.getElementById("admin-session-uid").textContent = currentUser.uid;
+        if (!unsubUsers) {
+          unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
+            usersList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAdminLists();
+          });
+        }
+        if (!unsubBanned) {
+          unsubBanned = onSnapshot(collection(db, "bannedUsers"), (snap) => {
+            const nextMap = {};
+            snap.docs.forEach(d => { nextMap[d.id] = d.data(); });
+            bannedMap = nextMap;
+            renderAdminLists();
+          });
+        }
+      } else {
+        document.getElementById("admin-menu-panel").classList.add("hidden");
+        document.getElementById("admin-composer").classList.add("hidden");
+        if (unsubUsers) { unsubUsers(); unsubUsers = null; }
+        if (unsubBanned) { unsubBanned(); unsubBanned = null; }
+      }
+
       renderPosts();
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      isBanned = false;
+      document.getElementById("banned-banner").classList.add("hidden");
+
+      if (user) {
+        // Check if this user's UID is banned
+        try {
+          onSnapshot(doc(db, "bannedUsers", user.uid), async (banSnap) => {
+            if (banSnap.exists()) {
+              isBanned = true;
+              document.getElementById("banned-uid-display").textContent = user.uid;
+              document.getElementById("banned-banner").classList.remove("hidden");
+              await signOut(auth);
+            }
+          });
+        } catch (_) {}
+
+        await recordUserProfile(user);
+      }
+
+      applyAuthUi();
     });
 
     const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
@@ -611,25 +940,77 @@
       renderPosts();
     });
 
+    // Composer Photo Upload & Live Previews
+    document.getElementById("post-photo-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) {
+        uploadedPhotoDataUrl = "";
+        updateComposerPreview();
+        return;
+      }
+      if (file.size > 750 * 1024) {
+        alert("Please choose an image under 750 KB for Firestore storage, or paste a hosted photo URL.");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        uploadedPhotoDataUrl = reader.result;
+        document.getElementById("post-photo-url").value = "";
+        updateComposerPreview();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("post-photo-url").addEventListener("input", () => {
+      if (document.getElementById("post-photo-url").value.trim()) {
+        uploadedPhotoDataUrl = "";
+        document.getElementById("post-photo-file").value = "";
+      }
+      updateComposerPreview();
+    });
+
+    document.getElementById("post-youtube").addEventListener("input", updateComposerPreview);
+
+    document.getElementById("clear-photo-preview-btn").addEventListener("click", () => {
+      uploadedPhotoDataUrl = "";
+      document.getElementById("post-photo-file").value = "";
+      document.getElementById("post-photo-url").value = "";
+      updateComposerPreview();
+    });
+
+    // Add / Edit / Admin Panel Controls
     document.getElementById("header-add-btn").addEventListener("click", () => openComposer());
     document.getElementById("feed-add-btn").addEventListener("click", () => openComposer());
+    document.getElementById("panel-new-post-btn").addEventListener("click", () => openComposer());
+    document.getElementById("header-admin-menu-btn").addEventListener("click", () => {
+      const panel = document.getElementById("admin-menu-panel");
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) panel.scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("close-admin-panel-btn").addEventListener("click", () => {
+      document.getElementById("admin-menu-panel").classList.add("hidden");
+    });
+
     document.getElementById("cancel-edit-btn").addEventListener("click", () => {
       document.getElementById("post-form").reset();
+      uploadedPhotoDataUrl = "";
+      updateComposerPreview();
       document.getElementById("admin-composer").classList.add("hidden");
     });
 
     document.getElementById("post-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
-      const errBox = document.getElementById("login-error");
+      if (!isAdmin) return;
 
       const editId = document.getElementById("edit-post-id").value;
+      const finalPhoto = uploadedPhotoDataUrl || document.getElementById("post-photo-url").value.trim();
       const payload = {
         title: document.getElementById("post-title").value.trim(),
         category: document.getElementById("post-category").value,
         body: document.getElementById("post-body").value.trim(),
         youtubeId: parseYouTubeId(document.getElementById("post-youtube").value),
-        photoUrl: document.getElementById("post-photo-url").value.trim(),
+        photoUrl: finalPhoto,
         linkUrl: document.getElementById("post-link-url").value.trim(),
         pinned: document.getElementById("post-pinned").checked,
       };
@@ -643,14 +1024,25 @@
           await addDoc(collection(db, "posts"), payload);
         }
         document.getElementById("post-form").reset();
+        uploadedPhotoDataUrl = "";
+        updateComposerPreview();
         document.getElementById("admin-composer").classList.add("hidden");
       } catch (err) {
         alert("Could not save post: " + err.message);
       }
     });
 
+    document.getElementById("ban-uid-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const uidInput = document.getElementById("ban-target-uid");
+      const reasonInput = document.getElementById("ban-target-reason");
+      await setUserBanStatus(uidInput.value, true, reasonInput.value);
+      uidInput.value = "";
+      reasonInput.value = "";
+    });
+
     document.getElementById("confirm-delete-yes").addEventListener("click", async () => {
-      if (currentUser && pendingDeleteId && !pendingDeleteId.startsWith("starter-")) {
+      if (isAdmin && pendingDeleteId && !pendingDeleteId.startsWith("starter-")) {
         try {
           await deleteDoc(doc(db, "posts", pendingDeleteId));
         } catch (err) {
@@ -668,50 +1060,85 @@
       document.getElementById("delete-modal").classList.remove("flex");
     });
 
-    document.getElementById("open-login-btn").addEventListener("click", () => {
-      document.getElementById("login-error").classList.add("hidden");
-      document.getElementById("login-modal").classList.remove("hidden");
-      document.getElementById("login-modal").classList.add("flex");
-    });
+    // Auth Modal Controls (Sign In & Sign Up)
+    function setAuthTab(mode) {
+      authMode = mode;
+      const isSignUp = mode === "signup";
+      document.getElementById("tab-signin").className = isSignUp
+        ? "py-2 rounded-lg text-slate-400 hover:text-white transition"
+        : "py-2 rounded-lg bg-evCyan text-obsidian transition";
+      document.getElementById("tab-signup").className = isSignUp
+        ? "py-2 rounded-lg bg-evCyan text-obsidian transition"
+        : "py-2 rounded-lg text-slate-400 hover:text-white transition";
+      document.getElementById("signup-name-field").classList.toggle("hidden", !isSignUp);
+      document.getElementById("auth-modal-title").textContent = isSignUp ? "Create Account" : "Sign In";
+      document.getElementById("email-auth-submit").textContent = isSignUp ? "Create Account" : "Sign In";
+      document.getElementById("auth-error").classList.add("hidden");
+    }
 
-    document.getElementById("close-login-modal").addEventListener("click", () => {
-      document.getElementById("login-modal").classList.add("hidden");
-      document.getElementById("login-modal").classList.remove("flex");
-    });
+    function openAuthModal(defaultMode = "signin", prefillEmail = null) {
+      setAuthTab(defaultMode);
+      if (prefillEmail !== null) {
+        document.getElementById("auth-email").value = prefillEmail;
+      }
+      document.getElementById("auth-modal").classList.remove("hidden");
+      document.getElementById("auth-modal").classList.add("flex");
+    }
 
-    async function finishProviderSignIn(provider) {
-      const errBox = document.getElementById("login-error");
+    document.getElementById("member-auth-btn").addEventListener("click", () => openAuthModal("signin", ""));
+    document.getElementById("open-admin-login-btn").addEventListener("click", () => openAuthModal("signin", "algii2024@gmail.com"));
+    document.getElementById("close-auth-modal").addEventListener("click", () => {
+      document.getElementById("auth-modal").classList.add("hidden");
+      document.getElementById("auth-modal").classList.remove("flex");
+    });
+    document.getElementById("tab-signin").addEventListener("click", () => setAuthTab("signin"));
+    document.getElementById("tab-signup").addEventListener("click", () => setAuthTab("signup"));
+
+    async function handleOAuth(provider) {
+      const errBox = document.getElementById("auth-error");
       try {
-        await signInWithPopup(auth, provider);
+        const cred = await signInWithPopup(auth, provider);
+        await recordUserProfile(cred.user);
         errBox.classList.add("hidden");
-        document.getElementById("login-modal").classList.add("hidden");
-        document.getElementById("login-modal").classList.remove("flex");
+        document.getElementById("auth-modal").classList.add("hidden");
+        document.getElementById("auth-modal").classList.remove("flex");
       } catch (err) {
         errBox.textContent = err.message;
         errBox.classList.remove("hidden");
       }
     }
 
-    document.getElementById("google-login-btn").addEventListener("click", () => finishProviderSignIn(new GoogleAuthProvider()));
-    document.getElementById("apple-login-btn").addEventListener("click", () => finishProviderSignIn(new OAuthProvider("apple.com")));
+    document.getElementById("google-auth-btn").addEventListener("click", () => handleOAuth(new GoogleAuthProvider()));
+    document.getElementById("apple-auth-btn").addEventListener("click", () => handleOAuth(new OAuthProvider("apple.com")));
 
-    document.getElementById("login-form").addEventListener("submit", async (e) => {
+    document.getElementById("email-auth-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("login-email").value.trim();
-      const password = document.getElementById("login-password").value;
-      const errBox = document.getElementById("login-error");
+      const email = document.getElementById("auth-email").value.trim();
+      const password = document.getElementById("auth-password").value;
+      const displayName = document.getElementById("auth-display-name").value.trim();
+      const errBox = document.getElementById("auth-error");
+
       try {
-        await signInWithEmailAndPassword(auth, email, password);
+        if (authMode === "signup") {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (displayName) {
+            await updateProfile(cred.user, { displayName });
+          }
+          await recordUserProfile(cred.user, displayName);
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          await recordUserProfile(cred.user);
+        }
         errBox.classList.add("hidden");
-        document.getElementById("login-modal").classList.add("hidden");
-        document.getElementById("login-modal").classList.remove("flex");
+        document.getElementById("auth-modal").classList.add("hidden");
+        document.getElementById("auth-modal").classList.remove("flex");
       } catch (err) {
         errBox.textContent = err.message;
         errBox.classList.remove("hidden");
       }
     });
 
-    document.getElementById("admin-logout-btn").addEventListener("click", () => signOut(auth));
+    document.getElementById("sign-out-btn").addEventListener("click", () => signOut(auth));
 
     document.getElementById("close-modal").addEventListener("click", () => {
       const modal = document.getElementById("post-modal");
