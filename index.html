@@ -68,7 +68,7 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="header-add-btn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
+        <button id="header-add-btn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition shadow-md shadow-evCyan/20">
           <span>+ Add Post</span>
         </button>
         <button id="header-admin-menu-btn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-mono font-bold transition">
@@ -80,7 +80,7 @@
           Sign In / Join
         </button>
         <div id="member-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs">
-          <span id="member-display-name" class="font-semibold text-evCyan max-w-[120px] truncate"></span>
+          <span id="member-display-name" class="font-semibold text-evCyan max-w-[130px] truncate"></span>
           <button id="sign-out-btn" type="button" class="text-slate-400 hover:text-red-400 font-mono text-[11px]">Sign Out</button>
         </div>
 
@@ -310,7 +310,7 @@
           <h2 class="text-2xl font-bold text-white tracking-tight">Latest Updates</h2>
           <p class="text-sm text-slate-400">Posts, photos, YouTube links, and WagoneerSEV progress</p>
         </div>
-        <button id="feed-add-btn" type="button" class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
+        <button id="feed-add-btn" type="button" class="hidden items-center gap-1.5 px-4 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition shadow-md shadow-evCyan/20">
           <span>+ Add Post</span>
         </button>
       </div>
@@ -387,7 +387,7 @@
       <div class="flex items-center gap-5">
         <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hover:text-evCyan transition">Subscribe</a>
         <a href="#wagoneersev" class="hover:text-evCyan transition">WagoneerSEV</a>
-        <button id="open-admin-login-btn" type="button" onclick="window.openAlgiiAuthModal && window.openAlgiiAuthModal('signin', 'algii2024@gmail.com')"
+        <button id="open-admin-login-btn" type="button" onclick="window.openAlgiiAuthModal && window.openAlgiiAuthModal('signin')"
                 class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 hover:text-evCyan transition">
           Admin Login
         </button>
@@ -403,7 +403,7 @@
     </div>
   </div>
 
-  <!-- SITE SIGN UP & SIGN IN MODAL (FOR MEMBERS & ADMIN) -->
+  <!-- SITE SIGN UP & SIGN IN MODAL (NO PREFILLED EMAIL) -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="glass-card rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
       <button id="close-auth-modal" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold">✕</button>
@@ -441,7 +441,7 @@
         <div class="flex-1 h-px bg-slate-800"></div>
       </div>
 
-      <form id="email-auth-form" class="space-y-3.5">
+      <form id="email-auth-form" autocomplete="off" class="space-y-3.5">
         <div id="signup-name-field" class="hidden">
           <label class="block text-xs font-mono text-slate-400 mb-1">Display Name / Username</label>
           <input id="auth-display-name" type="text" placeholder="e.g., JeepFanPA"
@@ -449,12 +449,12 @@
         </div>
         <div>
           <label class="block text-xs font-mono text-slate-400 mb-1">Email</label>
-          <input id="auth-email" type="email" value="algii2024@gmail.com" required
+          <input id="auth-email" type="email" value="" placeholder="Enter your email address" required
                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
         </div>
         <div>
           <label class="block text-xs font-mono text-slate-400 mb-1">Password</label>
-          <input id="auth-password" type="password" required minlength="6"
+          <input id="auth-password" type="password" value="" placeholder="Enter your password" required minlength="6"
                  class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
         </div>
         <p id="auth-error" class="hidden text-xs text-red-400"></p>
@@ -478,13 +478,10 @@
     </div>
   </div>
 
-  <!-- NON-MODULE UI & MEDIA FALLBACK SCRIPT (RUNS IMMEDIATELY EVEN ON FILE:// OR BEFORE FIREBASE LOADS) -->
+  <!-- NON-MODULE UI & MEDIA FALLBACK SCRIPT -->
   <script>
     (function () {
-      let currentAuthMode = "signin";
-
       window.setAlgiiAuthTab = function (mode) {
-        currentAuthMode = mode;
         window.algiiAuthMode = mode;
         const isSignUp = mode === "signup";
         const tabSignIn = document.getElementById("tab-signin");
@@ -507,12 +504,12 @@
         if (errEl) errEl.classList.add("hidden");
       };
 
-      window.openAlgiiAuthModal = function (defaultMode, prefillEmail) {
+      window.openAlgiiAuthModal = function (defaultMode) {
         window.setAlgiiAuthTab(defaultMode || "signin");
         const emailInput = document.getElementById("auth-email");
-        if (emailInput && prefillEmail !== null && prefillEmail !== undefined) {
-          emailInput.value = prefillEmail;
-        }
+        const passInput = document.getElementById("auth-password");
+        if (emailInput) emailInput.value = "";
+        if (passInput) passInput.value = "";
         const modal = document.getElementById("auth-modal");
         if (modal) {
           modal.classList.remove("hidden");
@@ -529,10 +526,10 @@
       };
 
       document.getElementById("member-auth-btn").addEventListener("click", function () {
-        window.openAlgiiAuthModal("signin", "");
+        window.openAlgiiAuthModal("signin");
       });
       document.getElementById("open-admin-login-btn").addEventListener("click", function () {
-        window.openAlgiiAuthModal("signin", "algii2024@gmail.com");
+        window.openAlgiiAuthModal("signin");
       });
       document.getElementById("close-auth-modal").addEventListener("click", window.closeAlgiiAuthModal);
       document.getElementById("tab-signin").addEventListener("click", function () {
@@ -542,7 +539,6 @@
         window.setAlgiiAuthTab("signup");
       });
 
-      // Handle Logo.png fallback if file isn't found or fails to decode
       let logoAvailable = true;
       document.querySelectorAll(".brand-logo-img").forEach(function (img) {
         img.addEventListener("error", function () {
@@ -551,7 +547,6 @@
         });
       });
 
-      // Handle Logo1.mp4 fallback to Logo.png or brand card if browser can't play codec or file isn't deployed yet
       const heroVideo = document.getElementById("hero-logo-video");
       const heroImgFallback = document.getElementById("hero-logo-fallback");
       const heroBrandFallback = document.getElementById("hero-brand-card-fallback");
@@ -585,7 +580,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-analytics.js";
     import {
-      getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+      getAuth, setPersistence, browserLocalPersistence,
+      signInWithEmailAndPassword, createUserWithEmailAndPassword,
       updateProfile, signInWithPopup, GoogleAuthProvider, OAuthProvider,
       signOut, onAuthStateChanged
     } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
@@ -604,10 +600,16 @@
       measurementId: "G-VTT9MTW4L5"
     };
 
+    const ADMIN_EMAILS = ["algii2024@gmail.com"];
+    const ADMIN_UIDS = ["Z5yE63dR31dO4a1fJ0rW9vM2nQ82"]; // Optional fallback; any matching ADMIN_EMAILS or ADMIN_UIDS grants admin
+
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    // Ensure session stays signed in across refreshes and tabs
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const STARTER_POSTS = [
       {
@@ -650,6 +652,17 @@
     let uploadedPhotoDataUrl = "";
     let unsubUsers = null;
     let unsubBanned = null;
+    let unsubSelfBan = null;
+
+    function checkIsAdmin(user) {
+      if (!user) return false;
+      const directEmail = (user.email || "").toLowerCase();
+      const providerEmails = (user.providerData || []).map(p => (p.email || "").toLowerCase());
+      if (ADMIN_EMAILS.includes(directEmail)) return true;
+      if (providerEmails.some(e => ADMIN_EMAILS.includes(e))) return true;
+      if (ADMIN_UIDS.includes(user.uid)) return true;
+      return false;
+    }
 
     function parseYouTubeId(input) {
       if (!input) return "";
@@ -978,11 +991,12 @@
 
     async function recordUserProfile(user, explicitName = "") {
       if (!user || user.isAnonymous) return;
+      const email = user.email || (user.providerData && user.providerData[0] && user.providerData[0].email) || "";
       try {
         await setDoc(doc(db, "users", user.uid), {
           uid: user.uid,
-          email: user.email || "",
-          displayName: explicitName || user.displayName || (user.email ? user.email.split("@")[0] : "Member"),
+          email: email,
+          displayName: explicitName || user.displayName || (email ? email.split("@")[0] : "Member"),
           lastLoginAt: serverTimestamp()
         }, { merge: true });
       } catch (_) {}
@@ -990,13 +1004,14 @@
 
     function applyAuthUi() {
       const signedIn = !!currentUser;
-      isAdmin = signedIn && ((currentUser.email && currentUser.email.toLowerCase() === "algii2024@gmail.com") || false);
+      isAdmin = checkIsAdmin(currentUser);
 
       document.getElementById("member-auth-btn").classList.toggle("hidden", signedIn);
       document.getElementById("member-badge").classList.toggle("hidden", !signedIn);
       document.getElementById("member-badge").classList.toggle("flex", signedIn);
       if (signedIn) {
-        document.getElementById("member-display-name").textContent = currentUser.displayName || currentUser.email || currentUser.uid;
+        const label = currentUser.displayName || currentUser.email || (currentUser.providerData && currentUser.providerData[0] && currentUser.providerData[0].email) || currentUser.uid;
+        document.getElementById("member-display-name").textContent = label;
       }
 
       document.getElementById("header-add-btn").classList.toggle("hidden", !isAdmin);
@@ -1007,7 +1022,8 @@
       document.getElementById("header-admin-menu-btn").classList.toggle("inline-flex", isAdmin);
 
       if (isAdmin) {
-        document.getElementById("admin-session-email").textContent = currentUser.email || "";
+        const resolvedEmail = currentUser.email || (currentUser.providerData && currentUser.providerData[0] && currentUser.providerData[0].email) || "";
+        document.getElementById("admin-session-email").textContent = resolvedEmail;
         document.getElementById("admin-session-uid").textContent = currentUser.uid;
         if (!unsubUsers) {
           unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
@@ -1036,22 +1052,26 @@
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       document.getElementById("banned-banner").classList.add("hidden");
+      if (unsubSelfBan) { unsubSelfBan(); unsubSelfBan = null; }
 
       if (user) {
-        try {
-          onSnapshot(doc(db, "bannedUsers", user.uid), async (banSnap) => {
-            if (banSnap.exists()) {
-              document.getElementById("banned-uid-display").textContent = user.uid;
-              document.getElementById("banned-banner").classList.remove("hidden");
-              await signOut(auth);
-            }
-          });
-        } catch (_) {}
+        applyAuthUi();
+        recordUserProfile(user);
 
-        await recordUserProfile(user);
+        if (!checkIsAdmin(user)) {
+          try {
+            unsubSelfBan = onSnapshot(doc(db, "bannedUsers", user.uid), async (banSnap) => {
+              if (banSnap.exists()) {
+                document.getElementById("banned-uid-display").textContent = user.uid;
+                document.getElementById("banned-banner").classList.remove("hidden");
+                await signOut(auth);
+              }
+            });
+          } catch (_) {}
+        }
+      } else {
+        applyAuthUi();
       }
-
-      applyAuthUi();
     });
 
     const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
@@ -1185,6 +1205,8 @@
       const errBox = document.getElementById("auth-error");
       try {
         const cred = await signInWithPopup(auth, provider);
+        currentUser = cred.user;
+        applyAuthUi();
         await recordUserProfile(cred.user);
         errBox.classList.add("hidden");
         if (window.closeAlgiiAuthModal) window.closeAlgiiAuthModal();
@@ -1206,16 +1228,18 @@
       const mode = window.algiiAuthMode || "signin";
 
       try {
+        let cred;
         if (mode === "signup") {
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          cred = await createUserWithEmailAndPassword(auth, email, password);
           if (displayName) {
             await updateProfile(cred.user, { displayName });
           }
-          await recordUserProfile(cred.user, displayName);
         } else {
-          const cred = await signInWithEmailAndPassword(auth, email, password);
-          await recordUserProfile(cred.user);
+          cred = await signInWithEmailAndPassword(auth, email, password);
         }
+        currentUser = cred.user;
+        applyAuthUi();
+        await recordUserProfile(cred.user, displayName);
         errBox.classList.add("hidden");
         if (window.closeAlgiiAuthModal) window.closeAlgiiAuthModal();
       } catch (err) {
