@@ -952,9 +952,10 @@
       const featuredEl = document.getElementById("featured-post");
       const gridEl = document.getElementById("posts-grid");
 
-      const filtered = currentFilter === "all"
+      const filtered = (currentFilter === "all"
         ? allPosts
-        : allPosts.filter(p => p.category === currentFilter);
+        : allPosts.filter(p => p.category === currentFilter)
+      ).slice().sort(compareNewestFirst);
 
       const pinned = currentFilter === "all" ? filtered.find(p => p.pinned) : null;
       const others = pinned ? filtered.filter(p => p.id !== pinned.id) : filtered;
@@ -1556,7 +1557,7 @@
     });
 
     function syncAllPosts() {
-      const sorted = [...firestorePosts].sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
+      const sorted = [...firestorePosts].sort(compareNewestFirst);
       const seenIds = new Set();
       const seenYouTubeIds = new Set();
       const deduped = [];
@@ -1577,28 +1578,37 @@
       renderPosts();
     }
 
+    function parseFlexibleDateMs(val) {
+      if (!val) return 0;
+      if (typeof val === "number") return Number.isFinite(val) ? val : 0;
+      if (val && typeof val.toMillis === "function") return val.toMillis();
+      if (val && typeof val.seconds === "number") {
+        return (val.seconds * 1000) + (typeof val.nanoseconds === "number" ? Math.floor(val.nanoseconds / 1e6) : 0);
+      }
+      const parsed = Date.parse(String(val).trim());
+      return Number.isNaN(parsed) ? 0 : parsed;
+    }
+
     function getPostSortTimestamp(post) {
       if (!post) return 0;
-      if (post.publishedAt) {
-        const pMs = Date.parse(post.publishedAt);
-        if (!isNaN(pMs)) return pMs;
-      }
-      if (post.createdAt && typeof post.createdAt.toMillis === "function") {
-        return post.createdAt.toMillis();
-      }
-      if (post.createdAt && typeof post.createdAt.seconds === "number") {
-        return (post.createdAt.seconds * 1000) + (typeof post.createdAt.nanoseconds === "number" ? Math.floor(post.createdAt.nanoseconds / 1e6) : 0);
-      }
-      if (post.dateLabel) {
-        const dMs = Date.parse(post.dateLabel);
-        if (!isNaN(dMs)) return dMs;
-      }
+      const pubMs = parseFlexibleDateMs(post.publishedAt);
+      if (pubMs > 0) return pubMs;
+      const labelMs = parseFlexibleDateMs(post.dateLabel);
+      if (labelMs > 0) return labelMs;
+      const createdMs = parseFlexibleDateMs(post.createdAt);
+      if (createdMs > 0) return createdMs;
       return 0;
+    }
+
+    function compareNewestFirst(a, b) {
+      const diff = getPostSortTimestamp(b) - getPostSortTimestamp(a);
+      if (diff !== 0) return diff;
+      return String(b.id || "").localeCompare(String(a.id || ""));
     }
 
     onSnapshot(collection(db, "posts"), (snap) => {
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      items.sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
+      items.sort(compareNewestFirst);
       firestorePosts = items;
       syncAllPosts();
     }, () => {
@@ -2065,11 +2075,13 @@
       if (autoSyncStarted && !force) return;
       autoSyncStarted = true;
       try {
+        const activeApiKey = (localStorage.getItem("algii_yt_api_key") || AUTO_YOUTUBE_CONFIG.youtubeApiKey || "").trim();
+        const activeChannelId = (localStorage.getItem("algii_yt_channel_id") || AUTO_YOUTUBE_CONFIG.channelId || "").trim();
         let fetched = [];
-        if (AUTO_YOUTUBE_CONFIG.youtubeApiKey) {
-          fetched = await fetchVideosViaDataApi(AUTO_YOUTUBE_CONFIG.youtubeApiKey, AUTO_YOUTUBE_CONFIG.handle);
-        } else if (AUTO_YOUTUBE_CONFIG.channelId) {
-          const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(AUTO_YOUTUBE_CONFIG.channelId.trim())}&_=${Date.now()}`;
+        if (activeApiKey) {
+          fetched = await fetchVideosViaDataApi(activeApiKey, AUTO_YOUTUBE_CONFIG.handle);
+        } else if (activeChannelId) {
+          const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(activeChannelId)}&_=${Date.now()}`;
           const xml = await fetchRssTextWithFallback(feedUrl);
           fetched = parseAtomFeedXml(xml);
         }
