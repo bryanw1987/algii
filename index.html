@@ -182,6 +182,9 @@
           <p class="text-xs text-slate-400 font-mono">Signed in as: <span id="admin-session-email"></span> • UID: <span id="admin-session-uid"></span></p>
         </div>
         <div class="flex items-center gap-2">
+          <button id="panel-sync-yt-btn" type="button" class="px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-xs font-mono font-bold transition">
+            Sync YouTube
+          </button>
           <button id="panel-new-post-btn" type="button" class="px-4 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
             + New Post
           </button>
@@ -1576,15 +1579,15 @@
 
     function getPostSortTimestamp(post) {
       if (!post) return 0;
+      if (post.publishedAt) {
+        const pMs = Date.parse(post.publishedAt);
+        if (!isNaN(pMs)) return pMs;
+      }
       if (post.createdAt && typeof post.createdAt.toMillis === "function") {
         return post.createdAt.toMillis();
       }
       if (post.createdAt && typeof post.createdAt.seconds === "number") {
         return (post.createdAt.seconds * 1000) + (typeof post.createdAt.nanoseconds === "number" ? Math.floor(post.createdAt.nanoseconds / 1e6) : 0);
-      }
-      if (post.publishedAt) {
-        const pMs = Date.parse(post.publishedAt);
-        if (!isNaN(pMs)) return pMs;
       }
       if (post.dateLabel) {
         const dMs = Date.parse(post.dateLabel);
@@ -1653,6 +1656,7 @@
     document.getElementById("feed-add-btn").addEventListener("click", () => openComposer());
     document.getElementById("status-bar-add-btn").addEventListener("click", () => openComposer());
     document.getElementById("panel-new-post-btn").addEventListener("click", () => openComposer());
+    document.getElementById("panel-sync-yt-btn").addEventListener("click", () => { autoSyncStarted = false; syncYouTubeChannelVideos(true); });
     document.getElementById("header-admin-menu-btn").addEventListener("click", toggleAdminPanel);
     document.getElementById("status-bar-admin-btn").addEventListener("click", toggleAdminPanel);
     document.getElementById("close-admin-panel-btn").addEventListener("click", () => {
@@ -2045,15 +2049,15 @@
       }).filter(v => !!v.id).sort((a, b) => (b.pubMs || 0) - (a.pubMs || 0));
     }
 
-    async function syncYouTubeChannelVideos() {
-      if (autoSyncStarted) return;
+    async function syncYouTubeChannelVideos(force = false) {
+      if (autoSyncStarted && !force) return;
       autoSyncStarted = true;
       try {
         let fetched = [];
         if (AUTO_YOUTUBE_CONFIG.youtubeApiKey) {
           fetched = await fetchVideosViaDataApi(AUTO_YOUTUBE_CONFIG.youtubeApiKey, AUTO_YOUTUBE_CONFIG.handle);
         } else if (AUTO_YOUTUBE_CONFIG.channelId) {
-          const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(AUTO_YOUTUBE_CONFIG.channelId.trim())}`;
+          const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(AUTO_YOUTUBE_CONFIG.channelId.trim())}&_=${Date.now()}`;
           const xml = await fetchRssTextWithFallback(feedUrl);
           fetched = parseAtomFeedXml(xml);
         }
