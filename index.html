@@ -914,9 +914,7 @@
 
     function formatParagraphHtml(rawText) {
       const safe = escapeHtml(rawText || "");
-      const withBreaks = safe.replace(/
-?
-/g, "<br>");
+      const withBreaks = safe.split(String.fromCharCode(13, 10)).join("<br>").split(String.fromCharCode(10)).join("<br>");
       return linkifyEscapedText(withBreaks);
     }
 
@@ -1557,9 +1555,14 @@
       renderPosts();
     }
 
-    const postsQuery = query(collection(db, "posts"), orderBy("createdAt", "desc"));
-    onSnapshot(postsQuery, (snap) => {
-      firestorePosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    onSnapshot(collection(db, "posts"), (snap) => {
+      const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      items.sort((a, b) => {
+        const aSec = a.createdAt && typeof a.createdAt.seconds === "number" ? a.createdAt.seconds : 0;
+        const bSec = b.createdAt && typeof b.createdAt.seconds === "number" ? b.createdAt.seconds : 0;
+        return bSec - aSec;
+      });
+      firestorePosts = items;
       syncAllPosts();
     }, () => {
       firestorePosts = [];
