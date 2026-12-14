@@ -6,6 +6,7 @@
   <title>Alright, Let's Get Into It | Channel Updates, EV Notes & Tester Sign-Up</title>
   <meta name="description" content="Alright, Let's Get Into It YouTube channel updates, Wagoneer S EV discussions, and early-access tester sign-up for WagoneerSEV (WGS Comp)." />
   <link rel="icon" type="image/png" href="./Logo.png" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -752,7 +753,7 @@
     // Automatic YouTube channel sync settings for @AlrightLetsgetintoit
     const AUTO_YOUTUBE_CONFIG = {
       handle: "@AlrightLetsgetintoit",
-      channelId: "UCqwupYzwUr3zGwPoLil87dw", // Optional 24-char UC... channel ID for RSS feed sync
+      channelId: "", // Optional 24-char UC... channel ID for RSS feed sync
       feedProxyUrl: "https://api.allorigins.win/raw?url=", // Fallback proxy if YouTube RSS blocks direct browser CORS
       youtubeApiKey: "", // Optional YouTube Data API v3 key for automatic handle/uploads lookup
       autoPublishToFeed: true // Automatically creates Firestore posts for new uploads when signed in as admin
@@ -1133,7 +1134,7 @@
         ${post.youtubeId ? `
           <div class="mt-6 aspect-video w-full rounded-xl overflow-hidden border border-slate-800">
             <iframe class="w-full h-full" src="https://www.youtube.com/embed/${post.youtubeId}" title="${post.title}"
-              frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
           </div>` : ""}
         <div class="mt-6 pt-4 border-t border-slate-800 flex flex-wrap justify-between items-center gap-3">
           <div class="flex flex-wrap items-center gap-4">
@@ -1551,17 +1552,32 @@
     });
 
     function syncAllPosts() {
-      allPosts = [...firestorePosts];
+      allPosts = [...firestorePosts].sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
       renderPosts();
+    }
+
+    function getPostSortTimestamp(post) {
+      if (!post) return 0;
+      if (post.createdAt && typeof post.createdAt.toMillis === "function") {
+        return post.createdAt.toMillis();
+      }
+      if (post.createdAt && typeof post.createdAt.seconds === "number") {
+        return (post.createdAt.seconds * 1000) + (typeof post.createdAt.nanoseconds === "number" ? Math.floor(post.createdAt.nanoseconds / 1e6) : 0);
+      }
+      if (post.publishedAt) {
+        const pMs = Date.parse(post.publishedAt);
+        if (!isNaN(pMs)) return pMs;
+      }
+      if (post.dateLabel) {
+        const dMs = Date.parse(post.dateLabel);
+        if (!isNaN(dMs)) return dMs;
+      }
+      return 0;
     }
 
     onSnapshot(collection(db, "posts"), (snap) => {
       const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      items.sort((a, b) => {
-        const aSec = a.createdAt && typeof a.createdAt.seconds === "number" ? a.createdAt.seconds : 0;
-        const bSec = b.createdAt && typeof b.createdAt.seconds === "number" ? b.createdAt.seconds : 0;
-        return bSec - aSec;
-      });
+      items.sort((a, b) => getPostSortTimestamp(b) - getPostSortTimestamp(a));
       firestorePosts = items;
       syncAllPosts();
     }, () => {
@@ -1906,6 +1922,7 @@
             linkUrl: `https://www.youtube.com/watch?v=${vid.id}`,
             pinned: false,
             autoSynced: true,
+            publishedAt: vid.publishedAt || new Date().toISOString(),
             dateLabel: vid.publishedLabel || new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
             createdAt: serverTimestamp()
           });
@@ -1931,13 +1948,16 @@
         const publishedLabel = (pubDate && !isNaN(pubDate.getTime()))
           ? pubDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
           : "";
+        const pubMs = (pubDate && !isNaN(pubDate.getTime())) ? pubDate.getTime() : 0;
         return {
           id: vidId,
           title: titleEl ? titleEl.textContent.trim() : "YouTube Upload",
           tag: AUTO_YOUTUBE_CONFIG.handle,
-          publishedLabel
+          publishedLabel,
+          publishedAt: publishedEl ? publishedEl.textContent.trim() : "",
+          pubMs
         };
-      }).filter(v => !!v.id);
+      }).filter(v => !!v.id).sort((a, b) => (b.pubMs || 0) - (a.pubMs || 0));
     }
 
     async function fetchRssTextWithFallback(feedUrl) {
@@ -1971,15 +1991,18 @@
         const sn = item.snippet || {};
         const vidId = sn.resourceId?.videoId || "";
         const dt = sn.publishedAt ? new Date(sn.publishedAt) : null;
+        const pubMs = (dt && !isNaN(dt.getTime())) ? dt.getTime() : 0;
         return {
           id: vidId,
           title: sn.title || "YouTube Upload",
           tag: AUTO_YOUTUBE_CONFIG.handle,
           publishedLabel: (dt && !isNaN(dt.getTime()))
             ? dt.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-            : ""
+            : "",
+          publishedAt: sn.publishedAt || "",
+          pubMs
         };
-      }).filter(v => !!v.id);
+      }).filter(v => !!v.id).sort((a, b) => (b.pubMs || 0) - (a.pubMs || 0));
     }
 
     async function syncYouTubeChannelVideos() {
@@ -2038,8 +2061,8 @@
         videosGridEl.innerHTML = combined.map(v => `
           <div class="glass-card rounded-2xl overflow-hidden flex flex-col">
             <div class="aspect-video w-full bg-slate-900">
-              <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.id}" title="${escapeHtml(v.title)}"
-                frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/${v.id}?rel=0" title="${escapeHtml(v.title)}"
+                referrerpolicy="strict-origin-when-cross-origin" referrerpolicy="strict-origin-when-cross-origin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between">
               <div>
