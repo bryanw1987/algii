@@ -80,7 +80,7 @@
           Sign In / Join
         </button>
         <div id="member-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-xs">
-          <span id="member-display-name" class="font-semibold text-evCyan max-w-[130px] truncate"></span>
+          <span id="member-display-name" class="font-semibold text-evCyan max-w-[140px] truncate"></span>
           <button id="sign-out-btn" type="button" class="text-slate-400 hover:text-red-400 font-mono text-[11px]">Sign Out</button>
         </div>
 
@@ -92,6 +92,22 @@
       </div>
     </div>
   </header>
+
+  <!-- SIGNED-IN STATUS BAR (SHOWS WHEN SIGNED IN SO SESSION STATE IS ALWAYS CLEAR) -->
+  <div id="signed-in-status-bar" class="hidden bg-slate-900/95 border-b border-slate-800 px-4 py-2">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+      <div class="flex items-center gap-2 text-slate-300">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>Signed in as <strong id="status-bar-user" class="text-white"></strong></span>
+        <span id="status-bar-role-badge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">Member</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="status-bar-add-btn" type="button" class="hidden text-evCyan hover:underline font-bold">+ Add New Post</button>
+        <button id="status-bar-admin-btn" type="button" class="hidden text-amber-400 hover:underline font-bold">Open Admin Menu</button>
+        <button id="status-bar-signout-btn" type="button" class="text-slate-400 hover:text-red-400">Sign Out</button>
+      </div>
+    </div>
+  </div>
 
   <!-- BANNED USER NOTICE BANNER -->
   <div id="banned-banner" class="hidden bg-red-950/90 border-b border-red-500/40 text-red-200 px-4 py-3 text-center text-xs sm:text-sm font-medium">
@@ -601,15 +617,11 @@
     };
 
     const ADMIN_EMAILS = ["algii2024@gmail.com"];
-    const ADMIN_UIDS = ["Z5yE63dR31dO4a1fJ0rW9vM2nQ82"]; // Optional fallback; any matching ADMIN_EMAILS or ADMIN_UIDS grants admin
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
     const auth = getAuth(app);
     const db = getFirestore(app);
-
-    // Ensure session stays signed in across refreshes and tabs
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     const STARTER_POSTS = [
       {
@@ -654,14 +666,21 @@
     let unsubBanned = null;
     let unsubSelfBan = null;
 
+    function resolveUserEmail(user) {
+      if (!user) return "";
+      if (user.email) return user.email.trim();
+      if (Array.isArray(user.providerData)) {
+        for (const p of user.providerData) {
+          if (p && p.email) return p.email.trim();
+        }
+      }
+      return "";
+    }
+
     function checkIsAdmin(user) {
       if (!user) return false;
-      const directEmail = (user.email || "").toLowerCase();
-      const providerEmails = (user.providerData || []).map(p => (p.email || "").toLowerCase());
-      if (ADMIN_EMAILS.includes(directEmail)) return true;
-      if (providerEmails.some(e => ADMIN_EMAILS.includes(e))) return true;
-      if (ADMIN_UIDS.includes(user.uid)) return true;
-      return false;
+      const email = resolveUserEmail(user).toLowerCase();
+      return ADMIN_EMAILS.includes(email);
     }
 
     function parseYouTubeId(input) {
@@ -991,7 +1010,7 @@
 
     async function recordUserProfile(user, explicitName = "") {
       if (!user || user.isAnonymous) return;
-      const email = user.email || (user.providerData && user.providerData[0] && user.providerData[0].email) || "";
+      const email = resolveUserEmail(user);
       try {
         await setDoc(doc(db, "users", user.uid), {
           uid: user.uid,
@@ -1006,24 +1025,43 @@
       const signedIn = !!currentUser;
       isAdmin = checkIsAdmin(currentUser);
 
+      // Header sign-in vs member badge
       document.getElementById("member-auth-btn").classList.toggle("hidden", signedIn);
       document.getElementById("member-badge").classList.toggle("hidden", !signedIn);
       document.getElementById("member-badge").classList.toggle("flex", signedIn);
+
+      // Top signed-in status bar
+      const statusBar = document.getElementById("signed-in-status-bar");
+      statusBar.classList.toggle("hidden", !signedIn);
+
       if (signedIn) {
-        const label = currentUser.displayName || currentUser.email || (currentUser.providerData && currentUser.providerData[0] && currentUser.providerData[0].email) || currentUser.uid;
+        const email = resolveUserEmail(currentUser);
+        const label = currentUser.displayName || email || currentUser.uid;
         document.getElementById("member-display-name").textContent = label;
+        document.getElementById("status-bar-user").textContent = email ? `${label} (${email})` : label;
+
+        const roleBadge = document.getElementById("status-bar-role-badge");
+        if (isAdmin) {
+          roleBadge.textContent = "ADMIN";
+          roleBadge.className = "px-2 py-0.5 rounded bg-voltAmber/20 text-voltAmber font-bold";
+        } else {
+          roleBadge.textContent = "Member";
+          roleBadge.className = "px-2 py-0.5 rounded bg-slate-800 text-slate-300";
+        }
       }
 
+      // Admin-only buttons (+ Add Post and Admin Menu)
       document.getElementById("header-add-btn").classList.toggle("hidden", !isAdmin);
       document.getElementById("header-add-btn").classList.toggle("inline-flex", isAdmin);
       document.getElementById("feed-add-btn").classList.toggle("hidden", !isAdmin);
       document.getElementById("feed-add-btn").classList.toggle("inline-flex", isAdmin);
       document.getElementById("header-admin-menu-btn").classList.toggle("hidden", !isAdmin);
       document.getElementById("header-admin-menu-btn").classList.toggle("inline-flex", isAdmin);
+      document.getElementById("status-bar-add-btn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("status-bar-admin-btn").classList.toggle("hidden", !isAdmin);
 
       if (isAdmin) {
-        const resolvedEmail = currentUser.email || (currentUser.providerData && currentUser.providerData[0] && currentUser.providerData[0].email) || "";
-        document.getElementById("admin-session-email").textContent = resolvedEmail;
+        document.getElementById("admin-session-email").textContent = resolveUserEmail(currentUser);
         document.getElementById("admin-session-uid").textContent = currentUser.uid;
         if (!unsubUsers) {
           unsubUsers = onSnapshot(collection(db, "users"), (snap) => {
@@ -1120,14 +1158,18 @@
     });
 
     // Add / Edit / Admin Panel Controls
-    document.getElementById("header-add-btn").addEventListener("click", () => openComposer());
-    document.getElementById("feed-add-btn").addEventListener("click", () => openComposer());
-    document.getElementById("panel-new-post-btn").addEventListener("click", () => openComposer());
-    document.getElementById("header-admin-menu-btn").addEventListener("click", () => {
+    function toggleAdminPanel() {
       const panel = document.getElementById("admin-menu-panel");
       panel.classList.toggle("hidden");
       if (!panel.classList.contains("hidden")) panel.scrollIntoView({ behavior: "smooth" });
-    });
+    }
+
+    document.getElementById("header-add-btn").addEventListener("click", () => openComposer());
+    document.getElementById("feed-add-btn").addEventListener("click", () => openComposer());
+    document.getElementById("status-bar-add-btn").addEventListener("click", () => openComposer());
+    document.getElementById("panel-new-post-btn").addEventListener("click", () => openComposer());
+    document.getElementById("header-admin-menu-btn").addEventListener("click", toggleAdminPanel);
+    document.getElementById("status-bar-admin-btn").addEventListener("click", toggleAdminPanel);
     document.getElementById("close-admin-panel-btn").addEventListener("click", () => {
       document.getElementById("admin-menu-panel").classList.add("hidden");
     });
@@ -1200,10 +1242,11 @@
       document.getElementById("delete-modal").classList.remove("flex");
     });
 
-    // Firebase Auth Actions
+    // Firebase Auth Actions (ensure persistence is awaited before sign-in)
     async function handleOAuth(provider) {
       const errBox = document.getElementById("auth-error");
       try {
+        await setPersistence(auth, browserLocalPersistence);
         const cred = await signInWithPopup(auth, provider);
         currentUser = cred.user;
         applyAuthUi();
@@ -1228,6 +1271,7 @@
       const mode = window.algiiAuthMode || "signin";
 
       try {
+        await setPersistence(auth, browserLocalPersistence);
         let cred;
         if (mode === "signup") {
           cred = await createUserWithEmailAndPassword(auth, email, password);
@@ -1249,6 +1293,7 @@
     });
 
     document.getElementById("sign-out-btn").addEventListener("click", () => signOut(auth));
+    document.getElementById("status-bar-signout-btn").addEventListener("click", () => signOut(auth));
 
     document.getElementById("close-modal").addEventListener("click", () => {
       const modal = document.getElementById("post-modal");
