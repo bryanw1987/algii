@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alright, Let's Get Into It | WagoneerSEV, WGS Comp & YouTube</title>
-  <meta name="description" content="Alright, Let's Get Into It YouTube channel updates, 2024 Jeep Wagoneer S EV insights, and the WagoneerSEV (WGS Comp) Android/Android Auto telemetry app." />
+  <title>Alright, Let's Get Into It | Channel Updates, EV Notes & Tester Sign-Up</title>
+  <meta name="description" content="Alright, Let's Get Into It YouTube channel updates, Wagoneer S EV discussions, and early-access tester sign-up for WagoneerSEV (WGS Comp)." />
   <link rel="icon" type="image/png" href="./Logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,7 +64,7 @@
       <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#feed" class="hover:text-evCyan transition">Feed</a>
         <a href="#videos" class="hover:text-evCyan transition">YouTube</a>
-        <a href="#wagoneersev" class="hover:text-evCyan transition">WagoneerSEV (WGS Comp)</a>
+        <a href="#testers" class="hover:text-evCyan transition">Tester Sign-Up</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
@@ -120,13 +120,13 @@
       <div class="lg:col-span-7">
         <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-full bg-evCyan/10 border border-evCyan/30 text-evCyan font-mono text-xs mb-4">
           <span class="w-2 h-2 rounded-full bg-evCyan animate-pulse"></span>
-          <span>2024 JEEP WAGONEER S EV • WAGONEERSEV (WGS COMP) • YOUTUBE</span>
+          <span>@ALRIGHTLETSGETINTOIT • EV & AUTO INSIGHTS • TESTER SIGN-UP</span>
         </div>
         <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
-          Wagoneer S EV testing, WGS Comp telemetry, and YouTube updates.
+          Alright, Let's Get Into It — Channel Posts, EV Insights & Tester Sign-Up.
         </h1>
         <p class="mt-3 text-slate-300 text-base leading-relaxed">
-          The official hub for <strong class="text-white">Alright, Let's Get Into It</strong>—covering real-world <span class="text-evCyan font-medium">2024 Jeep Wagoneer S</span> drives, development updates on <span class="text-voltAmber font-medium">WagoneerSEV (WGS Comp)</span>, and videos from <span class="text-white font-medium">@AlrightLetsgetintoit</span>.
+          Follow posts, video links, and discussions around our <span class="text-evCyan font-medium">2024 Jeep Wagoneer S EV</span>, car news, and upcoming app launches—or sign up below to volunteer as a tester for <span class="text-voltAmber font-medium">WagoneerSEV (WGS Comp)</span>.
         </p>
 
         <div class="mt-6 flex flex-wrap gap-3">
@@ -134,9 +134,9 @@
              class="text-center px-5 py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm transition shadow-lg shadow-red-600/20">
             Subscribe on YouTube
           </a>
-          <a href="#wagoneersev"
+          <a href="#testers"
              class="text-center px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
-            WagoneerSEV App
+            Volunteer as a Tester
           </a>
         </div>
       </div>
@@ -154,7 +154,7 @@
                 ALGII
               </div>
               <p class="mt-3 font-bold text-white text-base">Alright, Let's Get Into It</p>
-              <p class="text-xs font-mono text-evCyan mt-1">EV Data • WagoneerSEV • YouTube</p>
+              <p class="text-xs font-mono text-evCyan mt-1">@AlrightLetsgetintoit • Channel Hub</p>
             </div>
           </div>
           <div class="px-4 py-2.5 bg-slate-900/90 flex items-center justify-between text-xs font-mono text-slate-400">
@@ -205,8 +205,35 @@
         <p id="ban-status-msg" class="hidden mt-2 text-xs font-mono"></p>
       </div>
 
+      <!-- Manage Topics / Tags & Accent Colors -->
+      <div class="mt-6 pt-5 border-t border-slate-800">
+        <h3 class="text-sm font-bold text-white mb-1">Manage Post Topics / Tags & Accent Colors</h3>
+        <p class="text-xs text-slate-400 mb-3">Add custom dropdown topics for new posts and filter buttons with your choice of accent color.</p>
+        <form id="add-topic-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <input id="new-topic-name" type="text" required placeholder="e.g., Jeep Wrangler 4xe, Road Trips, Gear..."
+                 class="sm:col-span-5 px-3.5 py-2 rounded-xl bg-obsidian border border-slate-700 text-white text-xs focus:outline-none focus:border-evCyan" />
+          <div class="sm:col-span-4 flex items-center gap-2 bg-obsidian border border-slate-700 rounded-xl px-3 py-1.5">
+            <input id="new-topic-color" type="color" value="#38BDF8"
+                   class="w-7 h-7 rounded cursor-pointer bg-transparent border-0 p-0" title="Pick accent color" />
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-preset="#38BDF8" class="topic-color-preset w-4 h-4 rounded-full bg-[#38BDF8] border border-white/30" title="EV Cyan"></button>
+              <button type="button" data-preset="#F59E0B" class="topic-color-preset w-4 h-4 rounded-full bg-[#F59E0B] border border-white/30" title="Volt Amber"></button>
+              <button type="button" data-preset="#10B981" class="topic-color-preset w-4 h-4 rounded-full bg-[#10B981] border border-white/30" title="Emerald"></button>
+              <button type="button" data-preset="#EF4444" class="topic-color-preset w-4 h-4 rounded-full bg-[#EF4444] border border-white/30" title="YouTube Red"></button>
+              <button type="button" data-preset="#A855F7" class="topic-color-preset w-4 h-4 rounded-full bg-[#A855F7] border border-white/30" title="Purple"></button>
+              <button type="button" data-preset="#EC4899" class="topic-color-preset w-4 h-4 rounded-full bg-[#EC4899] border border-white/30" title="Pink"></button>
+            </div>
+          </div>
+          <button type="submit" class="sm:col-span-3 px-4 py-2 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition">
+            + Add Topic Tag
+          </button>
+        </form>
+        <p id="topic-status-msg" class="hidden mt-2 text-xs font-mono"></p>
+        <div id="admin-topics-list" class="mt-3 flex flex-wrap gap-2"></div>
+      </div>
+
       <!-- Registered Users & Banned UIDs List -->
-      <div class="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="mt-6 pt-5 border-t border-slate-800 grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div>
           <h3 class="text-sm font-bold text-white mb-3">Site Users (<span id="users-count">0</span>)</h3>
           <div id="admin-users-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
@@ -245,13 +272,29 @@
                    class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
           </div>
           <div>
-            <label class="block text-xs font-mono text-slate-400 mb-1">Topic</label>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-mono text-slate-400">Topic / Tag</label>
+              <button id="inline-add-topic-toggle" type="button" class="text-[11px] font-mono text-evCyan hover:underline">+ New Tag</button>
+            </div>
             <select id="post-category"
                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan">
               <option value="Wagoneer S EV">Wagoneer S EV</option>
-              <option value="WagoneerSEV (WGS Comp)">WagoneerSEV (WGS Comp)</option>
               <option value="YouTube">YouTube</option>
+              <option value="App Launch">App Launch</option>
+              <option value="EV & Auto News">EV & Auto News</option>
             </select>
+            <div id="inline-topic-creator" class="hidden mt-2 p-2.5 rounded-xl bg-obsidian border border-slate-700 space-y-2">
+              <div class="flex items-center gap-2">
+                <input id="inline-topic-name" type="text" placeholder="Tag name..."
+                       class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs focus:outline-none focus:border-evCyan" />
+                <input id="inline-topic-color" type="color" value="#38BDF8"
+                       class="w-7 h-7 rounded cursor-pointer bg-transparent border-0 p-0 shrink-0" title="Accent color" />
+              </div>
+              <div class="flex justify-end gap-2">
+                <button id="inline-topic-cancel" type="button" class="px-2.5 py-1 rounded text-[11px] font-mono text-slate-400 hover:text-white">Cancel</button>
+                <button id="inline-topic-save" type="button" class="px-3 py-1 rounded-lg bg-evCyan text-obsidian text-[11px] font-bold">Add Tag</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -334,8 +377,9 @@
       <div id="filter-bar" class="flex flex-wrap gap-2">
         <button data-filter="all" type="button" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-evCyan text-obsidian transition">All</button>
         <button data-filter="Wagoneer S EV" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Wagoneer S EV</button>
-        <button data-filter="WagoneerSEV (WGS Comp)" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">WagoneerSEV</button>
         <button data-filter="YouTube" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">YouTube</button>
+        <button data-filter="App Launch" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">App Launch</button>
+        <button data-filter="EV & Auto News" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">EV & Auto News</button>
       </div>
     </div>
 
@@ -372,23 +416,106 @@
       <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- WAGONEER S & WAGONEERSEV (WGS COMP) SPOTLIGHT -->
-    <section id="wagoneersev" class="mt-16 pt-10 border-t border-slate-800/80 mb-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="glass-card rounded-2xl p-6">
-          <span class="px-2.5 py-1 rounded-md bg-evCyan/15 text-evCyan font-mono text-xs font-bold">2024 JEEP WAGONEER S</span>
-          <h3 class="mt-3 text-xl font-bold text-white">Launch Edition EV Testing</h3>
-          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-            Real-world highway efficiency, DC fast-charging curves, Supercharger stops, and daily driving notes documented on the channel.
-          </p>
+    <!-- TESTER SIGN-UP SECTION FOR WAGONEERSEV (WGS COMP) -->
+    <section id="testers" class="mt-16 pt-10 border-t border-slate-800/80 mb-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-voltAmber/15 text-voltAmber font-mono text-xs font-bold">EARLY ACCESS • TESTER SIGN-UP</span>
+            <h2 class="mt-2 text-2xl font-bold text-white tracking-tight">Volunteer to Test WagoneerSEV (WGS Comp)</h2>
+            <p class="mt-1 text-sm text-slate-300">
+              Want early access to test the Wagoneer S EV / WagoneerSEV (WGS Comp) app? Submit your info below so I can manually review and add eligible testers.
+            </p>
+          </div>
+          <span class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 font-mono text-xs text-evCyan">
+            MANUAL TESTER APPROVAL
+          </span>
         </div>
 
-        <div class="glass-card rounded-2xl p-6">
-          <span class="px-2.5 py-1 rounded-md bg-voltAmber/15 text-voltAmber font-mono text-xs font-bold">ANDROID & ANDROID AUTO</span>
-          <h3 class="mt-3 text-xl font-bold text-white">WagoneerSEV (WGS Comp)</h3>
-          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-            Custom Kotlin companion app for Android and Android Auto designed to log trip efficiency and calculate fuel and emissions savings for the 2024 Jeep Wagoneer S.
-          </p>
+        <!-- Compatibility & Requirements Callout -->
+        <div class="mb-6 rounded-xl bg-obsidian/90 border border-slate-800 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
+          <div>
+            <div class="text-slate-400">REQUIRED PHONE</div>
+            <div class="mt-0.5 text-white font-bold">Android (Version _____+)</div>
+          </div>
+          <div>
+            <div class="text-slate-400">IN-VEHICLE DISPLAY</div>
+            <div class="mt-0.5 text-evCyan font-bold">Android Auto Compatible</div>
+          </div>
+          <div>
+            <div class="text-slate-400">VEHICLE FOCUS</div>
+            <div class="mt-0.5 text-voltAmber font-bold">2024 Jeep Wagoneer S EV</div>
+          </div>
+        </div>
+
+        <!-- Prompt when not signed in -->
+        <div id="tester-login-prompt" class="rounded-xl bg-slate-900/80 border border-slate-800 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-sm font-bold text-white">Account Required to Submit Tester Request</h3>
+            <p class="text-xs text-slate-400 mt-1">Sign in or create a free account so your tester application is tied to your User UID and can be reviewed in the Admin Menu.</p>
+          </div>
+          <button id="tester-signin-cta" type="button" onclick="window.openAlgiiAuthModal && window.openAlgiiAuthModal('signup')"
+                  class="px-4 py-2.5 rounded-xl bg-evCyan hover:bg-sky-300 text-obsidian text-xs font-bold transition shrink-0">
+            Sign In / Create Account
+          </button>
+        </div>
+
+        <!-- Tester Application Form (Shown when signed in) -->
+        <form id="tester-signup-form" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Google Play / Contact Email</label>
+              <input id="tester-email" type="email" required placeholder="your-email@example.com"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Android Phone Model & Android Version</label>
+              <input id="tester-android-version" type="text" required placeholder="e.g., Pixel on Android 15 / 16 (min Android _____)"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Android Auto Compatibility</label>
+              <select id="tester-aa-compat"
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan">
+                <option value="Yes - Wireless & Wired Android Auto">Yes — Wireless & Wired Android Auto</option>
+                <option value="Yes - Wired Android Auto Only">Yes — Wired Android Auto Only</option>
+                <option value="Android Phone Only (No Android Auto)">Android Phone Only (No Android Auto)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-mono text-slate-400 mb-1">Vehicle / Setup</label>
+              <input id="tester-vehicle" type="text" placeholder="e.g., 2024 Jeep Wagoneer S Launch Edition"
+                     class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-400 mb-1">Notes / What You'd Like to Test (Optional)</label>
+            <textarea id="tester-notes" rows="2" placeholder="Optional notes about your setup, adapters, or testing availability..."
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-slate-700 text-white text-sm focus:outline-none focus:border-evCyan"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div id="tester-current-status" class="text-xs font-mono text-slate-400"></div>
+            <button type="submit" id="tester-submit-btn"
+                    class="px-6 py-2.5 rounded-xl bg-voltAmber hover:bg-amber-400 text-obsidian font-bold text-sm transition">
+              Submit Tester Sign-Up
+            </button>
+          </div>
+          <p id="tester-form-msg" class="hidden text-xs font-mono"></p>
+        </form>
+
+        <!-- Admin Tester Applications Queue (Visible inside #testers when signed in as Admin) -->
+        <div id="admin-tester-queue" class="hidden mt-8 pt-6 border-t border-slate-800">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-voltAmber font-mono">ADMIN: TESTER VOLUNTEER REQUESTS (<span id="tester-requests-count">0</span>)</h3>
+          </div>
+          <div id="admin-tester-requests-list" class="space-y-2.5">
+            <p class="text-xs text-slate-400">No tester requests submitted yet.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -402,7 +529,7 @@
       </div>
       <div class="flex items-center gap-5">
         <a href="https://www.youtube.com/@AlrightLetsgetintoit?sub_confirmation=1" target="_blank" rel="noopener noreferrer" class="hover:text-evCyan transition">Subscribe</a>
-        <a href="#wagoneersev" class="hover:text-evCyan transition">WagoneerSEV</a>
+        <a href="#testers" class="hover:text-evCyan transition">Tester Sign-Up</a>
         <button id="open-admin-login-btn" type="button" onclick="window.openAlgiiAuthModal && window.openAlgiiAuthModal('signin')"
                 class="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-mono text-slate-300 hover:text-evCyan transition">
           Admin Login
@@ -642,6 +769,8 @@
     let unsubUsers = null;
     let unsubBanned = null;
     let unsubSelfBan = null;
+    let unsubOwnTester = null;
+    let unsubAllTesters = null;
 
     function resolveUserEmail(user) {
       if (!user) return "";
@@ -669,11 +798,95 @@
       return "";
     }
 
-    const badgeStyle = (cat) => {
-      if (cat === "Wagoneer S EV") return "bg-evCyan/15 text-evCyan border-evCyan/30";
-      if (cat === "WagoneerSEV (WGS Comp)") return "bg-voltAmber/15 text-voltAmber border-voltAmber/30";
-      return "bg-red-500/15 text-red-300 border-red-500/30";
-    };
+    const DEFAULT_TOPICS = [
+      { id: "wagoneer-s-ev", name: "Wagoneer S EV", color: "#38BDF8", builtin: true },
+      { id: "youtube", name: "YouTube", color: "#EF4444", builtin: true },
+      { id: "app-launch", name: "App Launch", color: "#F59E0B", builtin: true },
+      { id: "ev-auto-news", name: "EV & Auto News", color: "#10B981", builtin: true }
+    ];
+
+    let customTopics = [];
+
+    function getAllTopics() {
+      const merged = [...DEFAULT_TOPICS];
+      customTopics.forEach(ct => {
+        const existingIdx = merged.findIndex(m => m.name.toLowerCase() === (ct.name || "").toLowerCase());
+        if (existingIdx >= 0) {
+          merged[existingIdx] = { ...merged[existingIdx], ...ct };
+        } else if (ct.name) {
+          merged.push(ct);
+        }
+      });
+      return merged;
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || "#38BDF8").replace("#", "");
+      if (clean.length !== 6) return `rgba(56, 189, 248, ${alpha})`;
+      const r = parseInt(clean.slice(0, 2), 16);
+      const g = parseInt(clean.slice(2, 4), 16);
+      const b = parseInt(clean.slice(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function getTopicColor(cat) {
+      const found = getAllTopics().find(t => t.name.toLowerCase() === (cat || "").toLowerCase());
+      if (found && found.color) return found.color;
+      if (cat === "WagoneerSEV (WGS Comp)") return "#F59E0B";
+      return "#38BDF8";
+    }
+
+    function topicBadgeHtml(cat) {
+      const color = getTopicColor(cat);
+      const bg = hexToRgba(color, 0.16);
+      const border = hexToRgba(color, 0.38);
+      return `<span class="px-2.5 py-0.5 rounded border text-xs font-semibold" style="background-color: ${bg}; color: ${color}; border-color: ${border};">${cat}</span>`;
+    }
+
+    function renderTopicSelectorsAndFilters() {
+      const topics = getAllTopics();
+
+      // 1. Update Post Composer Dropdown while preserving current selection
+      const selectEl = document.getElementById("post-category");
+      if (selectEl) {
+        const prevVal = selectEl.value;
+        selectEl.innerHTML = topics.map(t => `<option value="${t.name}">${t.name}</option>`).join("");
+        if (prevVal && topics.some(t => t.name === prevVal)) {
+          selectEl.value = prevVal;
+        }
+      }
+
+      // 2. Update Filter Bar Buttons
+      const filterBarEl = document.getElementById("filter-bar");
+      if (filterBarEl) {
+        if (currentFilter !== "all" && !topics.some(t => t.name === currentFilter)) {
+          currentFilter = "all";
+        }
+        const allBtnActive = currentFilter === "all";
+        let html = `<button data-filter="all" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${allBtnActive ? "bg-evCyan text-obsidian" : "bg-slate-800 text-slate-300 hover:bg-slate-700"}">All</button>`;
+        html += topics.map(t => {
+          const isActive = currentFilter === t.name;
+          const activeStyle = isActive
+            ? `style="background-color: ${t.color}; color: #0B0F17;"`
+            : `style="border: 1px solid ${hexToRgba(t.color, 0.35)}; color: ${t.color};"`;
+          return `<button data-filter="${t.name}" type="button" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${isActive ? "" : "bg-slate-900/90 hover:bg-slate-800"}" ${activeStyle}>${t.name}</button>`;
+        }).join("");
+        filterBarEl.innerHTML = html;
+      }
+
+      // 3. Update Admin Topic Tags List
+      const adminListEl = document.getElementById("admin-topics-list");
+      if (adminListEl) {
+        adminListEl.innerHTML = topics.map(t => `
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold"
+               style="background-color: ${hexToRgba(t.color, 0.14)}; border-color: ${hexToRgba(t.color, 0.35)}; color: ${t.color};">
+            <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${t.color};"></span>
+            <span>${t.name}</span>
+            ${!t.builtin ? `<button data-del-topic-id="${t.id}" type="button" class="del-topic-btn ml-1 text-[11px] font-mono text-red-400 hover:text-red-300" title="Remove custom tag">✕</button>` : ""}
+          </div>
+        `).join("");
+      }
+    }
 
     function snippet(text) {
       const first = (text || "").split(String.fromCharCode(10))[0];
@@ -716,7 +929,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div class="flex flex-wrap items-center gap-2.5">
                 <span class="px-2.5 py-0.5 rounded bg-evCyan text-obsidian font-mono text-xs font-bold">PINNED</span>
-                <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${badgeStyle(pinned.category)}">${pinned.category}</span>
+                ${topicBadgeHtml(pinned.category)}
                 <span class="text-xs font-mono text-slate-400">${pinned.dateLabel || ""}</span>
               </div>
               ${isAdmin ? `
@@ -756,7 +969,7 @@
         <article class="glass-card rounded-2xl p-6 flex flex-col justify-between transition">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${badgeStyle(post.category)}">${post.category}</span>
+              ${topicBadgeHtml(post.category)}
               <span class="text-xs font-mono text-slate-400">${post.dateLabel || ""}</span>
             </div>
             ${mediaBlock(post)}
@@ -813,7 +1026,7 @@
 
       body.innerHTML = `
         <div class="flex items-center gap-2 mb-3">
-          <span class="px-2.5 py-0.5 rounded border text-xs font-semibold ${badgeStyle(post.category)}">${post.category}</span>
+          ${topicBadgeHtml(post.category)}
           <span class="text-xs font-mono text-slate-400">${post.dateLabel || ""}</span>
         </div>
         ${post.photoUrl ? `
@@ -890,7 +1103,14 @@
       if (post) {
         document.getElementById("edit-post-id").value = post.id;
         document.getElementById("post-title").value = post.title;
-        document.getElementById("post-category").value = post.category;
+        const catSelect = document.getElementById("post-category");
+        if (post.category && !Array.from(catSelect.options).some(o => o.value === post.category)) {
+          const opt = document.createElement("option");
+          opt.value = post.category;
+          opt.textContent = post.category;
+          catSelect.appendChild(opt);
+        }
+        catSelect.value = post.category;
         document.getElementById("post-body").value = post.body;
         document.getElementById("post-youtube").value = post.youtubeId ? `https://www.youtube.com/watch?v=${post.youtubeId}` : "";
         document.getElementById("post-photo-url").value = (post.photoUrl && !post.photoUrl.startsWith("data:")) ? post.photoUrl : "";
@@ -1085,17 +1305,137 @@
         if (unsubBanned) { unsubBanned(); unsubBanned = null; }
       }
 
+      // Tester Sign-Up UI state
+      const loginPromptEl = document.getElementById("tester-login-prompt");
+      const testerFormEl = document.getElementById("tester-signup-form");
+      const adminQueueEl = document.getElementById("admin-tester-queue");
+
+      if (signedIn) {
+        loginPromptEl.classList.add("hidden");
+        testerFormEl.classList.remove("hidden");
+        const emailField = document.getElementById("tester-email");
+        if (emailField && !emailField.value) {
+          emailField.value = resolveUserEmail(currentUser);
+        }
+      } else {
+        loginPromptEl.classList.remove("hidden");
+        testerFormEl.classList.add("hidden");
+        document.getElementById("tester-current-status").textContent = "";
+      }
+
+      if (isAdmin) {
+        adminQueueEl.classList.remove("hidden");
+        if (!unsubAllTesters) {
+          unsubAllTesters = onSnapshot(collection(db, "testerApplications"), (snap) => {
+            const apps = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderAdminTesterQueue(apps);
+          }, () => {});
+        }
+      } else {
+        adminQueueEl.classList.add("hidden");
+        if (unsubAllTesters) { unsubAllTesters(); unsubAllTesters = null; }
+      }
+
       renderPosts();
+    }
+
+    function renderAdminTesterQueue(apps) {
+      const listEl = document.getElementById("admin-tester-requests-list");
+      const countEl = document.getElementById("tester-requests-count");
+      if (countEl) countEl.textContent = apps.length;
+
+      if (!apps.length) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400">No tester requests submitted yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = apps.map(appDoc => {
+        const status = appDoc.status || "pending";
+        const badgeClass = status === "approved"
+          ? "bg-emerald-500/20 text-emerald-300 border-emerald-500/40"
+          : status === "declined"
+          ? "bg-red-500/20 text-red-300 border-red-500/40"
+          : "bg-voltAmber/20 text-voltAmber border-voltAmber/40";
+
+        return `
+          <div class="p-4 rounded-xl bg-obsidian border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-white">${appDoc.email || "No email"}</span>
+                <span class="px-2 py-0.5 rounded border text-[10px] font-mono uppercase ${badgeClass}">${status}</span>
+              </div>
+              <div class="text-[11px] font-mono text-slate-400 break-all">UID: ${appDoc.uid || appDoc.id}</div>
+              <div class="text-xs text-slate-300">
+                <strong class="text-evCyan">Android:</strong> ${appDoc.androidVersion || "N/A"} •
+                <strong class="text-evCyan">Android Auto:</strong> ${appDoc.androidAuto || "N/A"}
+                ${appDoc.vehicle ? ` • <strong class="text-voltAmber">Vehicle:</strong> ${appDoc.vehicle}` : ""}
+              </div>
+              ${appDoc.notes ? `<p class="text-xs text-slate-400">${appDoc.notes}</p>` : ""}
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button data-tester-uid="${appDoc.uid || appDoc.id}" data-status="approved" type="button"
+                      class="tester-status-btn px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 text-xs font-mono font-bold">
+                Approve
+              </button>
+              <button data-tester-uid="${appDoc.uid || appDoc.id}" data-status="declined" type="button"
+                      class="tester-status-btn px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono">
+                Decline
+              </button>
+              <button data-ban-uid="${appDoc.uid || appDoc.id}" type="button"
+                      class="tester-ban-btn px-3 py-1.5 rounded-lg bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 text-xs font-mono font-bold">
+                Ban UID
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".tester-status-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          if (!isAdmin) return;
+          try {
+            await setDoc(doc(db, "testerApplications", btn.dataset.testerUid), {
+              status: btn.dataset.status,
+              reviewedAt: serverTimestamp()
+            }, { merge: true });
+          } catch (err) {
+            alert("Could not update tester status: " + err.message);
+          }
+        });
+      });
+
+      document.querySelectorAll(".tester-ban-btn").forEach(btn => {
+        btn.addEventListener("click", () => setUserBanStatus(btn.dataset.banUid, true, "Banned from tester program"));
+      });
     }
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
       document.getElementById("banned-banner").classList.add("hidden");
       if (unsubSelfBan) { unsubSelfBan(); unsubSelfBan = null; }
+      if (unsubOwnTester) { unsubOwnTester(); unsubOwnTester = null; }
 
       applyAuthUi();
 
       if (user) {
+        try {
+          unsubOwnTester = onSnapshot(doc(db, "testerApplications", user.uid), (tSnap) => {
+            const statusEl = document.getElementById("tester-current-status");
+            if (!statusEl) return;
+            if (tSnap.exists()) {
+              const data = tSnap.data();
+              statusEl.textContent = `Current Application Status: ${(data.status || "pending").toUpperCase()}`;
+              statusEl.className = "text-xs font-mono text-evCyan";
+              if (data.androidVersion) document.getElementById("tester-android-version").value = data.androidVersion;
+              if (data.androidAuto) document.getElementById("tester-aa-compat").value = data.androidAuto;
+              if (data.vehicle) document.getElementById("tester-vehicle").value = data.vehicle;
+              if (data.notes) document.getElementById("tester-notes").value = data.notes;
+            } else {
+              statusEl.textContent = "No tester application submitted yet.";
+              statusEl.className = "text-xs font-mono text-slate-400";
+            }
+          }, () => {});
+        } catch (_) {}
         recordUserProfile(user);
         if (!checkIsAdmin(user)) {
           try {
@@ -1329,17 +1669,99 @@
       document.getElementById("modal-body").innerHTML = "";
     });
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
+    document.getElementById("filter-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      currentFilter = btn.dataset.filter;
+      renderTopicSelectorsAndFilters();
+      renderPosts();
+    });
+
+    async function saveCustomTopic(name, color) {
+      if (!isAdmin) return false;
+      const cleanName = (name || "").trim();
+      const cleanColor = (color || "#38BDF8").trim();
+      if (!cleanName) return false;
+      const docId = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("topic-" + Date.now());
+      await setDoc(doc(db, "topics", docId), {
+        name: cleanName,
+        color: cleanColor,
+        createdAt: serverTimestamp(),
+        createdBy: currentUser.uid
+      }, { merge: true });
+      return cleanName;
+    }
+
+    document.querySelectorAll(".topic-color-preset").forEach(btn => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => {
-          b.classList.remove("bg-evCyan", "text-obsidian");
-          b.classList.add("bg-slate-800", "text-slate-300");
-        });
-        btn.classList.remove("bg-slate-800", "text-slate-300");
-        btn.classList.add("bg-evCyan", "text-obsidian");
-        currentFilter = btn.dataset.filter;
-        renderPosts();
+        document.getElementById("new-topic-color").value = btn.dataset.preset;
       });
+    });
+
+    document.getElementById("add-topic-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nameInput = document.getElementById("new-topic-name");
+      const colorInput = document.getElementById("new-topic-color");
+      const statusEl = document.getElementById("topic-status-msg");
+      try {
+        const savedName = await saveCustomTopic(nameInput.value, colorInput.value);
+        if (savedName) {
+          nameInput.value = "";
+          statusEl.textContent = `Saved topic tag "${savedName}".`;
+          statusEl.className = "mt-2 text-xs font-mono text-emerald-400";
+          statusEl.classList.remove("hidden");
+        }
+      } catch (err) {
+        statusEl.textContent = "Error saving topic: " + err.message;
+        statusEl.className = "mt-2 text-xs font-mono text-red-400";
+        statusEl.classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("admin-topics-list").addEventListener("click", async (e) => {
+      const delBtn = e.target.closest(".del-topic-btn");
+      if (!delBtn || !isAdmin) return;
+      try {
+        await deleteDoc(doc(db, "topics", delBtn.dataset.delTopicId));
+      } catch (err) {
+        alert("Could not remove topic: " + err.message);
+      }
+    });
+
+    // Inline "+ New Tag" toggle inside Post Composer
+    document.getElementById("inline-add-topic-toggle").addEventListener("click", () => {
+      document.getElementById("inline-topic-creator").classList.toggle("hidden");
+    });
+    document.getElementById("inline-topic-cancel").addEventListener("click", () => {
+      document.getElementById("inline-topic-creator").classList.add("hidden");
+    });
+    document.getElementById("inline-topic-save").addEventListener("click", async () => {
+      const nameEl = document.getElementById("inline-topic-name");
+      const colorEl = document.getElementById("inline-topic-color");
+      try {
+        const savedName = await saveCustomTopic(nameEl.value, colorEl.value);
+        if (savedName) {
+          nameEl.value = "";
+          document.getElementById("inline-topic-creator").classList.add("hidden");
+          // Optimistically select it in dropdown
+          if (!customTopics.some(t => t.name.toLowerCase() === savedName.toLowerCase())) {
+            customTopics.push({ id: savedName.toLowerCase(), name: savedName, color: colorEl.value });
+          }
+          renderTopicSelectorsAndFilters();
+          document.getElementById("post-category").value = savedName;
+        }
+      } catch (err) {
+        alert("Could not add tag: " + err.message);
+      }
+    });
+
+    // Subscribe to Firestore `topics` collection for all visitors
+    onSnapshot(collection(db, "topics"), (snap) => {
+      customTopics = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      renderTopicSelectorsAndFilters();
+      renderPosts();
+    }, () => {
+      renderTopicSelectorsAndFilters();
     });
 
     function renderVideosSection() {
@@ -1394,6 +1816,7 @@
       }
     }
 
+    renderTopicSelectorsAndFilters();
     renderPosts();
   </script>
 </body>
